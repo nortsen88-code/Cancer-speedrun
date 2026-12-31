@@ -46,3 +46,4 @@
 #boon div{margin:auto;width:100%;max-width:340px;background:var(--panel);box-shadow:inset 0 0 0 3px var(--vio);clip-path:var(--cut);padding:18px;text-align:center}
 #boon h2{color:var(--tox)}#boon h3{color:var(--vio);margin:12px 0 4px}#boon p{margin:8px 0}#boon button{width:100%;margin-top:10px}
 #boon.on{display:flex}
+#shop .load p svg { width: 22px; height: 22px; flex: none; vertical-align: middle; margin-right: 6px; }
