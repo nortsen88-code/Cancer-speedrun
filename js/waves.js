@@ -2,7 +2,7 @@
 (function (CS) {
   const G = CS.Game.prototype, P = CS.Player.prototype, MAX = 4;
   const I = (id, name, price, desc, apply) => ({ id, name, price, desc, apply });
-  const ITEMS = [
+  const ITEMS = CS.ITEMS = [
     I('idcard', 'Corporate ID', 18, 'Shop prices -8%.', s => s.discount += 0.08),
     I('coffee', 'Cold Coffee', 16, '+15% speed, -10 max HP.', s => { s.speed *= 1.15; s.maxHp -= 10; }),
     I('gstapler', 'Golden Stapler', 30, '+12% crit, +0.25 crit damage.', s => { s.crit += 0.12; s.critMult += 0.25; }),
@@ -60,7 +60,7 @@
     if (this.over) return hide();
     if (this.state === 'between') { roll(this); this.state = 'shop'; draw(this); }
   };
-  const PRICE = { stapler: [25, 'common'], mop: [30, 'common'], invoice: [40, 'rare'], binders: [45, 'rare'], citation: [55, 'epic'] };
+  const PRICE = CS.PRICE = { stapler: [25, 'common'], mop: [30, 'common'], invoice: [40, 'rare'], binders: [45, 'rare'], citation: [55, 'epic'] };
   const make = CS.enemies.make;
   CS.enemies.make = function (g, type, x, y) {
     const e = make.call(this, g, type, x, y), w = g.wave || 1;
@@ -74,17 +74,17 @@
   function offer(g) {
     const r = g.rng();
     if (r < 0.3) {
-      const ids = Object.keys(CS.combat.WEAPONS), id = ids[g.rng() * ids.length | 0];
+      const ids = CS.shopPool(), id = ids[g.rng() * ids.length | 0];
       return { kind: 'weapon', id, name: CS.combat.WEAPONS[id].name, price: (PRICE[id] || [50])[0], rarity: (PRICE[id] || [0, 'epic'])[1], desc: 'New weapon, or +1 level (30% faster) if owned. Max level 4.' };
     }
-    if (r < 0.65) return Object.assign({ kind: 'item' }, ITEMS[g.rng() * ITEMS.length | 0]);
+    if (r < 0.65) return Object.assign({ kind: 'item' }, CS.rollItem(g));
     const u = CS.rollUpgrades(g, 1)[0];
     if (!u) return Object.assign({ kind: 'item' }, ITEMS[0]);
     return { kind: 'up', id: u.id, name: u.name, desc: u.desc, price: { common: 15, uncommon: 20, rare: 28, epic: 45, legendary: 70 }[u.rarity], rarity: u.rarity };
   }
   function roll(g) {
     if (g.wave) { g.stock = [0, 1, 2, 3].map(i => g.locked[i] || offer(g)); return; }
-    const ids = Object.keys(CS.combat.WEAPONS).filter(id => id !== g.player.weapons[0].id), id = ids[g.rng() * ids.length | 0];
+    const ids = CS.shopPool().filter(id => id !== g.player.weapons[0].id), id = ids[g.rng() * ids.length | 0];
     g.stock = [{ kind: 'weapon', id, name: CS.combat.WEAPONS[id].name, desc: 'Second weapon.' }, ITEMS[2], ITEMS[5]].map(o => Object.assign({ kind: 'item' }, o, { price: 20, flat: true }));
   }
   /* One rule for both the button and the purchase, whatever the rarity. */
@@ -117,6 +117,7 @@
   const RC = { common: '#b9b5cf', uncommon: '#7dff5a', rare: '#4aa8ff', epic: '#c677ff', legendary: '#ffc53d' };
   const GUN = { stapler: 'M4 20h34l6 8H10zM8 32h36v7H8z', mop: 'M30 3l5 3-14 26-5-3zM10 29l18 9-6 9-18-9z', invoice: 'M12 4h24l6 8v32H12zM17 17h19v3H17zM17 26h19v3H17zM17 35h11v3H17z', binders: 'M6 8h11v34H6zM19 8h11v34H19zM33 10l10-2 4 33-10 2z' };
   function art(o) {
+    if (CS.art && CS.art[o.id]) return CS.art[o.id];
     const c = RC[o.rarity] || '#d9d6ea';
     const body = o.kind === 'weapon'
       ? '<path fill="#aeb6bd" stroke="' + c + '" stroke-width="2" d="' + (GUN[o.id] || 'M5 18h30v-6h10v22H35v-6H22l-4 14h-9l4-14H5z') + '"/>'
@@ -140,8 +141,8 @@
       key('lock:' + i, g.locked[i] ? 'UNLOCK' : 'LOCK', '', !g.wave || !o) +
       key('roll', 'REROLL' + (g.wave ? ' $' + (3 + g.rolls * 3) : ''), '', !g.wave || wallet(g) < 3 + g.rolls * 3) +
       '</div></div><div class="tray">PUSH</div></div><div class="load"><b>LOADOUT · weapons ' + p.weapons.length + '/' + MAX + '</b>' +
-      p.weapons.map((w, n) => '<p>' + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (n ? key('sw:' + n, 'Sell $' + 15 * (w.lv || 1)) : '<span>starter</span>') + '</p>').join('') +
-      (p.items || []).map((q, n) => '<p>' + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
+      p.weapons.map((w, n) => '<p>' + CS.art[w.id] + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (n ? key('sw:' + n, 'Sell $' + 15 * (w.lv || 1)) : '<span>starter</span>') + '</p>').join('') +
+      (p.items || []).map((q, n) => '<p>' + CS.art[q.id] + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
       (p.boons || []).map(id => '<p style="color:var(--vio)">' + CS.bossRewards[id][1] + '<span>' + CS.bossRewards[id][2] + '</span></p>').join('') +
       Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>×' + p.upgrades[id] + '</span></p>').join('') +
       (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';

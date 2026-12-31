@@ -279,8 +279,8 @@
         ctx.fillStyle = '#2a7a36'; ctx.fillRect(-s / 2 + 1, -1, s - 2, 2);
         ctx.restore();
       } else {
-        const d = Math.hypot(q.vx, q.vy) || 1, ux = q.vx / d, uy = q.vy / d, len = q.kind === 'shard' ? 4 : 7;
-        ctx.strokeStyle = q.kind === 'shard' ? '#ffd84a' : '#7dff5a';
+        const d = Math.hypot(q.vx, q.vy) || 1, ux = q.vx / d, uy = q.vy / d, len = q.len || (q.kind === 'shard' ? 4 : 7);
+        ctx.strokeStyle = q.color ? q.color : q.kind === 'shard' ? '#ffd84a' : '#7dff5a';
         ctx.lineWidth = Math.max(2, q.r * 0.8);
         ctx.beginPath(); ctx.moveTo(x - ux * len, y - uy * len); ctx.lineTo(x, y); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, y - 1, 2, 2);
