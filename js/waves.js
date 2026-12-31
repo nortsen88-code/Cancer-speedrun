@@ -105,19 +105,48 @@
   }
 
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;inset:0;z-index:50;overflow-y:auto;background:#0b0812f2;color:#eee;font:14px monospace;padding:16px max(12px,env(safe-area-inset-left)) 32px;display:none';
+  box.id = 'shop';
   document.body.appendChild(box);
   const hide = () => { box.style.display = 'none'; };
-  const btn = (a, t) => '<button data-shop="' + a + '" style="min-height:44px;margin:4px;padding:8px 12px;background:#231e36;color:#eee;border:1px solid #7dff5a;font:inherit;touch-action:manipulation">' + t + '</button>';
+  const RC = { common: '#b9b5cf', uncommon: '#7dff5a', rare: '#4aa8ff', epic: '#c677ff', legendary: '#ffc53d' };
+  const GUN = { stapler: 'M4 20h34l6 8H10zM8 32h36v7H8z', mop: 'M30 3l5 3-14 26-5-3zM10 29l18 9-6 9-18-9z', invoice: 'M12 4h24l6 8v32H12zM17 17h19v3H17zM17 26h19v3H17zM17 35h11v3H17z', binders: 'M6 8h11v34H6zM19 8h11v34H19zM33 10l10-2 4 33-10 2z' };
+  function art(o) {
+    const c = RC[o.rarity] || '#d9d6ea';
+    const body = o.kind === 'weapon'
+      ? '<path fill="#aeb6bd" stroke="' + c + '" stroke-width="2" d="' + (GUN[o.id] || 'M5 18h30v-6h10v22H35v-6H22l-4 14h-9l4-14H5z') + '"/>'
+      : '<path fill="#4a3d63" stroke="' + c + '" stroke-width="2" d="M11 8l4-4 4 4 5-4 5 4 4-4 4 4v34l-4 4-4-4-5 4-5-4-4 4-4-4z"/><path fill="#e8e0bd" d="M13 17h22v17H13z"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + o.name.split(' ').map(w => w[0]).join('').slice(0, 3) + '</text>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">' + body + '</svg>';
+  }
+  const key = (a, t, cls, off) => '<button class="key ' + (cls || '') + '" data-shop="' + a + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
   function draw(g) {
     const p = g.player;
-    box.innerHTML = '<h2>Vending Machine · ' + (g.wave ? 'after wave ' + g.wave : 'pick one to start') + '</h2><p>Hush Money: ' + wallet(g) + '</p>' +
-      g.stock.map((o, i) => !o ? '' : '<div style="border:1px solid #3a3058;padding:8px;margin:8px 0"><b>' + o.name + '</b><br><small>' + (o.rarity || o.kind) + ' · ' + o.desc + '</small><br>' + btn('buy:' + i, g.ask === i ? 'Confirm $' + price(g, o) + '?' : wallet(g) < price(g, o) ? 'Need $' + (price(g, o) - wallet(g)) + ' more' : 'Buy $' + price(g, o)) + (g.wave ? btn('lock:' + i, g.locked[i] ? 'Unlock' : 'Lock') : '') + '</div>').join('') +
-      (g.wave ? btn('roll', 'Reroll $' + (3 + g.rolls * 3)) : '') + '<h3>Loadout (' + p.weapons.length + '/' + MAX + ')</h3>' +
-      p.weapons.map((w, i) => '<p>' + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (i ? btn('sw:' + i, 'Sell ' + 15 * (w.lv || 1)) : ' (starter)') + '</p>').join('') +
-      (p.items || []).map((o, i) => '<p>' + o.name + btn('si:' + i, 'Sell ' + Math.floor(o.price / 2)) + '</p>').join('') +
-      (g.wave ? btn('next', 'Start wave ' + (g.wave + 1)) : '');
+    if (!g.stock[g.sel]) g.sel = Math.max(0, g.stock.findIndex(Boolean));
+    const i = g.sel, o = g.stock[i], short = o ? price(g, o) - wallet(g) : 0;
+    const slots = [0, 1, 2, 3].map(n => {
+      const q = g.stock[n], code = '<span class="code">A' + (n + 1) + (g.locked[n] ? ' 🔒' : '') + '</span>';
+      if (!q) return '<div class="slot">' + code + '<small><br><br>SOLD OUT</small></div>';
+      const no = wallet(g) < price(g, q);
+      return '<button class="slot' + (n === i ? ' on' : '') + '" data-shop="sel:' + n + '">' + code + art(q) + '<b>' + q.name + '</b><span style="color:' + (RC[q.rarity] || '#d9d6ea') + '">● ' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small><span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? ' · NO FUNDS' : '') + '</span></button>';
+    }).join('');
+    box.innerHTML = '<div class="vm"><h2>LUNG INC. VEND-O-MAT</h2><div class="glass">' + slots + '</div><div class="panel"><div class="lcd' + (short > 0 ? ' bad' : '') + '">HUSH MONEY $' + wallet(g) + '<br>' +
+      (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (g.wave ? '' : '<br>Pick one to start.') + '</div><div class="keys">' +
+      key('buy:' + i, g.ask === i ? 'CONFIRM' : 'BUY', 'buy', !o || short > 0) +
+      key('lock:' + i, g.locked[i] ? 'UNLOCK' : 'LOCK', '', !g.wave || !o) +
+      key('roll', 'REROLL' + (g.wave ? ' $' + (3 + g.rolls * 3) : ''), '', !g.wave || wallet(g) < 3 + g.rolls * 3) +
+      '</div></div><div class="tray">PUSH</div></div><div class="load"><b>LOADOUT · weapons ' + p.weapons.length + '/' + MAX + '</b>' +
+      p.weapons.map((w, n) => '<p>' + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (n ? key('sw:' + n, 'Sell $' + 15 * (w.lv || 1)) : '<span>starter</span>') + '</p>').join('') +
+      (p.items || []).map((q, n) => '<p>' + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
+      Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>×' + p.upgrades[id] + '</span></p>').join('') +
+      (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';
     box.style.display = 'block';
+  }
+  function dispense(n) {
+    const from = box.querySelector && box.querySelector('[data-shop="sel:' + n + '"] svg');
+    if (!from || !from.animate) return;
+    const a = from.getBoundingClientRect(), t = box.querySelector('.tray').getBoundingClientRect(), el = from.cloneNode(true);
+    el.setAttribute('class', 'drop'); el.style.left = a.left + 'px'; el.style.top = a.top + 'px';
+    document.body.appendChild(el);
+    el.animate([{ transform: 'none' }, { transform: 'translate(' + (t.left + t.width / 2 - a.left - 27) + 'px,' + (t.top - a.top) + 'px) rotate(160deg)' }], { duration: 550, easing: 'cubic-bezier(.5,0,1,.6)' }).onfinish = () => el.remove();
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-shop]'), g = CS.main.game;
@@ -125,7 +154,8 @@
     const [a, n] = b.dataset.shop.split(':'), i = +n, p = g.player;
     if (a === 'buy' && g.ask !== i) { g.ask = wallet(g) >= price(g, g.stock[i]) ? i : null; return draw(g); }
     g.ask = null;
-    if (a === 'buy') { buy(g, i); if (g.state !== 'shop') return; }
+    if (a === 'sel') g.sel = i;
+    if (a === 'buy') { const q = g.stock[i], ok = q && wallet(g) >= price(g, q) && !(q.kind === 'weapon' && (p.weapons.find(w => w.id === q.id) ? p.weapons.find(w => w.id === q.id).lv >= 4 : p.weapons.length >= MAX)); if (ok) dispense(i); buy(g, i); if (g.state !== 'shop') return; }
     if (a === 'lock') g.locked[i] = g.locked[i] ? null : g.stock[i];
     if (a === 'roll' && wallet(g) >= 3 + g.rolls * 3) { g.spent += 3 + g.rolls++ * 3; roll(g); }
     if (a === 'sw' && i) { g.spent -= 15 * (p.weapons[i].lv || 1); p.weapons.splice(i, 1); }
