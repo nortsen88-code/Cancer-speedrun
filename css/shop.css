@@ -26,3 +26,23 @@
 #shop .load .key{flex:none;min-height:40px;padding:0 10px}
 #shop .load .next{width:100%;margin-top:8px}
 .drop{position:fixed;z-index:60;pointer-events:none;width:54px;height:54px}
+/* in-world skin: flat panels, cut corners and HUD palette from style.css */
+#shop{background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,"Roboto Mono",Consolas,monospace;image-rendering:pixelated}
+.vm{border:0;border-radius:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 6px #2b3330}
+.vm h2{color:var(--tox);text-shadow:2px 2px 0 #000;background:#000;border-bottom:4px solid;border-image:repeating-linear-gradient(90deg,#8a7420 0 8px,#000 8px 16px) 4}
+.glass{border:4px solid #000;background:#0b0f0d;box-shadow:none}
+.glass:after{background:repeating-linear-gradient(#0000 0 2px,#0005 2px 3px)}
+#shop .slot{background:var(--panel);border-bottom:4px solid #000;box-shadow:inset 0 0 0 1px #2b3330;clip-path:var(--cut);margin-bottom:5px}
+#shop .slot.on{background:var(--raise);box-shadow:inset 0 0 0 3px var(--tox)}
+.code{background:#000;color:var(--tox)}
+.tag{background:#000;color:var(--tox);border:1px solid}.tag.no{background:#000;color:var(--red)}
+.panel{border:0;background:#0d1010;box-shadow:inset 0 0 0 2px #000}
+.lcd{background:#000;color:var(--tox);border:0;border-left:4px solid var(--tox)}.lcd.bad{color:var(--red);border-color:var(--red)}
+#shop .key{border:0;border-radius:0;clip-path:var(--cut);background:var(--raise);box-shadow:inset 0 -4px 0 #000}
+#shop .key.buy{background:var(--tox);color:var(--bg)}
+.tray{border:4px solid #000;background:repeating-linear-gradient(#000 0 5px,#1d2222 5px 7px);color:var(--mute)}
+.load{border:0;background:var(--panel);clip-path:var(--cut)}
+#boon{position:fixed;inset:0;z-index:70;display:none;overflow:auto;background:#000d;padding:16px}
+#boon div{margin:auto;width:100%;max-width:340px;background:var(--panel);box-shadow:inset 0 0 0 3px var(--vio);clip-path:var(--cut);padding:18px;text-align:center}
+#boon h2{color:var(--tox)}#boon h3{color:var(--vio);margin:12px 0 4px}#boon p{margin:8px 0}#boon button{width:100%;margin-top:10px}
+#boon.on{display:flex}
