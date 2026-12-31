@@ -138,9 +138,9 @@
     g.death = { x: e.x, y: e.y, t: 2, sprite: d.sprite, scale: d.scale, type: e.type };
     const colors = { manager: ['#f4f1ff', '#ff8a2a'], compliance: ['#f4f1ff', '#d0475a'], shareholder: ['#ffd84a', '#a67c12'] }[e.type];
     for (let i = 0; i < 90; i++) { const a = g.rng() * TAU, v = 40 + g.rng() * 180; g.particle(e.x, e.y, colors[i % 2], Math.cos(a) * v, Math.sin(a) * v, 0.6 + g.rng(), 3); }
-    g.drop('chest', e.x, e.y, 1); g.drop('pizza', e.x + 24, e.y, 50);
+    g.drop('coin', e.x, e.y, 60); g.drop('pizza', e.x + 24, e.y, 50);
     for (let i = 0; i < 8; i++) g.drop('coin', e.x + Math.cos(i) * 30, e.y + Math.sin(i) * 30, 3);
-    g.pendingLevels++; g.shake(9); CS.sfx('boss_down');
+    g.shake(9); CS.sfx('boss_down');
     g.banner(d.achievement.toUpperCase(), first ? 'Unlocked for future runs: ' + CS.upgradeById(d.prize).name : 'Bonus promotion awarded');
   }
 

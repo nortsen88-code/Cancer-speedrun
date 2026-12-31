@@ -26,7 +26,7 @@
       'No walls. No privacy. No escape.', s => { s.area *= 1.18; }),
     U('expense', 'Expense Account', 'common', 3, 'finance', '+35% pickup range, +12% Hush Money.',
       'Lunch with "a client" (a mirror).', s => { s.pickup *= 1.35; s.coinGain *= 1.12; }),
-    U('lanyard', 'Synergy Lanyard', 'common', 3, 'hr', '+14% experience.',
+    U('lanyard', 'Synergy Lanyard', 'common', 3, 'hr', '+14% money income.',
       'Now you look like you know things.', s => { s.xpGain *= 1.14; }),
 
     U('carbon', 'Carbon Copy', 'rare', 3, 'paper', '+1 projectile, swing or orbiter.',
@@ -67,7 +67,7 @@
     const strong = pool.filter(u => order.indexOf(u.rarity) >= floor);
     if (strong.length >= count) pool = strong;
     const out = [];
-    const luck = 1 + Math.min(1.5, p.level / 20);
+    const luck = 1 + Math.min(1.5, (game.wave || 0) / 10);
     while (out.length < count && pool.length) {
       const present = {};
       pool.forEach(u => { present[u.rarity] = (present[u.rarity] || 0) + 1; });

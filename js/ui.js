@@ -61,7 +61,7 @@
 
     records() {
       const s = CS.storage.data.stats;
-      open('Personnel file', (s.runs ? table([['Shifts worked', s.runs], ['Longest survival', clock(s.bestTime)], ['Best level', s.bestLevel],
+      open('Personnel file', (s.runs ? table([['Shifts worked', s.runs], ['Longest survival', clock(s.bestTime)], ['Best wave', s.bestWave],
         ['Most kills in a shift', s.bestKills], ['Total kills', s.kills], ['Time on the clock', clock(s.time)], ['Hush money earned', '$' + s.coins], ['Dashes', s.dashes], ['Events handled', s.events]])
         : '<p>No shifts on record. Finish one and HR will start a file on you.</p>') +
         '<h3>Achievements</h3><p class="mute">' + (Object.keys(CS.storage.data.achievements).join('<br>') || 'Defeat a boss to earn one.') + '</p>' +
@@ -84,21 +84,12 @@
       $('hud').classList.toggle('low', p.hp < s.maxHp * 0.3);
       $('hpFill').style.width = 100 * p.hp / s.maxHp + '%';
       $('hpText').textContent = Math.ceil(p.hp) + ' / ' + Math.round(s.maxHp) + ' HP';
-      $('xpFill').style.width = 100 * p.xp / p.xpNext + '%';
-      $('xpText').textContent = 'Level ' + p.level + (CS.touch.active ? '' : p.dashCd > 0 ? ', dash ' + p.dashCd.toFixed(1) + 's' : ', dash ready');
-      $('timer').textContent = clock(g.time);
-      $('stats').textContent = 'Q' + g.quarter() + '  ' + g.run.kills + ' kills  $' + g.run.coins + (s.plan ? '  +' + plan + '%' : '');
+      $('xpFill').style.width = 100 * (1 - Math.max(0, g.waveLeft || 0) / Math.min(60, 20 + (g.wave || 1) * 2)) + '%';
+      $('xpText').textContent = 'Wave ' + (g.wave || 0) + '/20' + (CS.touch.active ? '' : p.dashCd > 0 ? ', dash ' + p.dashCd.toFixed(1) + 's' : ', dash ready');
+      $('timer').textContent = Math.max(0, Math.ceil(g.waveLeft || 0)) + 's';
+      $('stats').textContent = '$' + Math.floor(g.run.coins - (g.spent || 0)) + '  ' + g.run.kills + ' kills' + (s.plan ? '  +' + plan + '%' : '');
       $('dashBtn').style.setProperty('--cd', p.dashCd / s.dashCd);
       this.eventHud(g);
-    },
-
-    levelUp(g) {
-      const cards = g.choice.choices.map((u, i) => {
-        const r = CS.RARITY[u.rarity], rank = (g.player.upgrades[u.id] || 0) + 1;
-        return '<button class="card" data-act="pick:' + i + '" style="--rar:' + r.color + '">' + icon(u.tag) + '<span><strong>' + u.name + '</strong>' +
-          '<small>' + r.name + ', rank ' + rank + ' of ' + u.max + (CS.completesSynergy(g.player, u.id) ? '. Completes ' + CS.completesSynergy(g.player, u.id).name : '') + (CS.evolves(g.player, u.id) ? '. Evolves your weapon' : '') + '</small><span>' + u.desc + '</span><em>' + u.flavor + '</em></span></button>';
-      }).join('');
-      open(g.choice.chest ? 'Confidential memo' : 'Promoted to level ' + g.player.level, '<div class="cards">' + cards + '</div>' + btn('pick:-1', 'Skip and heal 15%', 'quiet'), 'wide');
     },
 
     pause(g) {
@@ -129,11 +120,11 @@
       const s = CS.storage.data.stats, r = g.run, record = g.time > s.bestTime;
       const locked = CS.characters.filter(c => !CS.isUnlocked(c));
       s.runs++; s.kills += r.kills; s.time += g.time; s.coins += r.coins + (r.spent || 0); s.dashes += r.dashes; s.events += r.events;
-      s.bestTime = Math.max(s.bestTime, g.time); s.bestLevel = Math.max(s.bestLevel, g.player.level); s.bestKills = Math.max(s.bestKills, r.kills);
+      s.bestTime = Math.max(s.bestTime, g.time); s.bestWave = Math.max(s.bestWave, g.wave || 0); s.bestKills = Math.max(s.bestKills, r.kills);
       CS.storage.save();
       const fresh = locked.filter(CS.isUnlocked).map(c => c.name).join(', ');
       open('Employment terminated', '<p class="warn">Cause of death: ' + (g.killedBy || 'Workplace conditions') + '.</p>' +
-        table([['Survived', clock(g.time) + (record ? ' (new record)' : '')], ['Level', g.player.level], ['Kills', r.kills],
+        table([['Survived', clock(g.time) + (record ? ' (new record)' : '')], ['Wave', g.wave || 0], ['Kills', r.kills],
           ['Damage dealt', Math.round(r.damage)], ['Damage taken', r.taken], ['Events handled', r.events], ['Hush money', '$' + r.coins]]) +
         (fresh ? '<p>New hire unlocked: ' + fresh + '.</p>' : '') +
         btn('start', 'Restart shift', 'primary big') + btn('chars', 'Change employee') + btn('menu', 'Main menu', 'quiet'), 'dead');

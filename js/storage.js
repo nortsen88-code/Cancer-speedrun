@@ -12,7 +12,7 @@ window.CS = window.CS || {};
     equipped: { hat: 'hat_none', trail: 'trail_none', skin: 'skin_default' },
     achievements: {},
     stats: {
-      runs: 0, wins: 0, kills: 0, bosses: 0, time: 0, bestTime: 0, fastestWin: 0, bestLevel: 0,
+      runs: 0, wins: 0, kills: 0, bosses: 0, time: 0, bestTime: 0, fastestWin: 0, bestLevel: 0, bestWave: 0,
       damage: 0, taken: 0, coins: 0, dashes: 0, abilities: 0, events: 0, chests: 0, bestKills: 0,
       bestPromotion: 0, chars: {}, picks: {}, synergies: {}, bossKinds: {}
     },

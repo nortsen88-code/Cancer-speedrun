@@ -1,20 +1,20 @@
 /* Enemy roster and behaviour. */
 (function (CS) {
   const TAU = Math.PI * 2;
-  const T = (name, o) => Object.assign({ name, hp: 20, speed: 40, dmg: 8, r: 6, xp: 1, mass: 1, ai: 'chase', color: '#d9d6ea', unlock: 0, weight: 10 }, o);
+  const T = (name, o) => Object.assign({ name, hp: 20, speed: 40, dmg: 8, r: 6, money: 1, mass: 1, ai: 'chase', color: '#d9d6ea', unlock: 0, weight: 10 }, o);
   const TYPES = {
     intern: T('Unpaid Intern', { sprite: 'e_intern', hp: 20, speed: 46, dmg: 8, color: '#d9d6ea', weight: 30 }),
-    customer: T('Loyal Customer', { sprite: 'e_customer', hp: 72, speed: 28, dmg: 14, r: 7, xp: 3, mass: 2.6, unlock: 35, weight: 9, color: '#c9a46a' }),
-    focus: T('Focus Group', { sprite: 'e_focus', hp: 34, speed: 38, dmg: 9, r: 7, xp: 2, unlock: 65, weight: 7, color: '#4aa8ff', split: 3 }),
-    mini: T('Focus Group Member', { sprite: 'e_intern', hp: 9, speed: 66, dmg: 6, r: 4, xp: 1, mass: 0.6, unlock: 9999, weight: 0, scale: 0.72 }),
-    influencer: T('Brand Influencer', { sprite: 'e_influencer', hp: 24, speed: 68, dmg: 20, xp: 2, ai: 'exploder', unlock: 100, weight: 6, color: '#ff6ad5' }),
-    shareholder: T('The Shareholder', { sprite: 'e_shareholder', hp: 44, speed: 34, dmg: 10, xp: 4, ai: 'ranged', unlock: 140, weight: 5, color: '#ffd84a' }),
-    brand: T('Brand Ambassador', { sprite: 'e_brand', hp: 62, speed: 36, dmg: 17, r: 7, xp: 4, mass: 2, ai: 'charger', unlock: 180, weight: 5, color: '#ff3b5c' }),
-    compliance: T('Compliance Officer', { sprite: 'e_compliance', hp: 56, speed: 32, dmg: 9, xp: 4, ai: 'tape', unlock: 230, weight: 4, color: '#ff3b5c' }),
-    printer: T('Possessed Printer', { sprite: 'e_printer', hp: 110, speed: 18, dmg: 12, r: 8, xp: 6, mass: 5, ai: 'printer', unlock: 260, weight: 3, color: '#8a86a0' }),
-    consultant: T('External Consultant', { sprite: 'e_consultant', hp: 66, speed: 40, dmg: 13, xp: 5, ai: 'consultant', unlock: 300, weight: 4, color: '#b45cff' }),
-    lawyer: T('Retained Counsel', { sprite: 'e_lawyer', hp: 90, speed: 62, dmg: 16, xp: 5, ai: 'lawyer', unlock: 340, weight: 4, color: '#4aa8ff' }),
-    manager: T('Middle Manager', { sprite: 'e_manager', hp: 190, speed: 30, dmg: 14, r: 8, xp: 18, mass: 4, ai: 'manager', unlock: 9999, weight: 0, color: '#ff8a2a', scale: 1.25, elite: true })
+    customer: T('Loyal Customer', { sprite: 'e_customer', hp: 72, speed: 28, dmg: 14, r: 7, money: 3, mass: 2.6, unlock: 35, weight: 9, color: '#c9a46a' }),
+    focus: T('Focus Group', { sprite: 'e_focus', hp: 34, speed: 38, dmg: 9, r: 7, money: 2, unlock: 65, weight: 7, color: '#4aa8ff', split: 3 }),
+    mini: T('Focus Group Member', { sprite: 'e_intern', hp: 9, speed: 66, dmg: 6, r: 4, money: 1, mass: 0.6, unlock: 9999, weight: 0, scale: 0.72 }),
+    influencer: T('Brand Influencer', { sprite: 'e_influencer', hp: 24, speed: 68, dmg: 20, money: 2, ai: 'exploder', unlock: 100, weight: 6, color: '#ff6ad5' }),
+    shareholder: T('The Shareholder', { sprite: 'e_shareholder', hp: 44, speed: 34, dmg: 10, money: 4, ai: 'ranged', unlock: 140, weight: 5, color: '#ffd84a' }),
+    brand: T('Brand Ambassador', { sprite: 'e_brand', hp: 62, speed: 36, dmg: 17, r: 7, money: 4, mass: 2, ai: 'charger', unlock: 180, weight: 5, color: '#ff3b5c' }),
+    compliance: T('Compliance Officer', { sprite: 'e_compliance', hp: 56, speed: 32, dmg: 9, money: 4, ai: 'tape', unlock: 230, weight: 4, color: '#ff3b5c' }),
+    printer: T('Possessed Printer', { sprite: 'e_printer', hp: 110, speed: 18, dmg: 12, r: 8, money: 6, mass: 5, ai: 'printer', unlock: 260, weight: 3, color: '#8a86a0' }),
+    consultant: T('External Consultant', { sprite: 'e_consultant', hp: 66, speed: 40, dmg: 13, money: 5, ai: 'consultant', unlock: 300, weight: 4, color: '#b45cff' }),
+    lawyer: T('Retained Counsel', { sprite: 'e_lawyer', hp: 90, speed: 62, dmg: 16, money: 5, ai: 'lawyer', unlock: 340, weight: 4, color: '#4aa8ff' }),
+    manager: T('Middle Manager', { sprite: 'e_manager', hp: 190, speed: 30, dmg: 14, r: 8, money: 18, mass: 4, ai: 'manager', unlock: 9999, weight: 0, color: '#ff8a2a', scale: 1.25, elite: true })
   };
 
   function make(g, type, x, y) {

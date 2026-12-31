@@ -4,7 +4,7 @@
 
   CS.characters = [
     { id: 'intern', name: 'Unpaid Intern', sprite: 'intern', weapon: 'stapler',
-      blurb: 'Stapler. Balanced.', passive: 'Eager to Please: +20% experience.',
+      blurb: 'Stapler. Balanced.', passive: 'Eager to Please: +20% money income.',
       apply: s => { s.xpGain *= 1.2; } },
     { id: 'janitor', name: 'Night Janitor', sprite: 'janitor', weapon: 'mop',
       blurb: 'Mop. Tough and slow.', passive: 'Wet Floor: dashing leaves a slowing puddle.',
@@ -18,7 +18,7 @@
       onHit: (g, e, crit) => { if (crit && g.rng() < 0.12) g.drop('coin', e.x, e.y, 1); } },
     { id: 'hr', name: 'HR Manager', sprite: 'hr', weapon: 'binders',
       blurb: 'Orbiting binders. Builds a workforce.', passive: 'Rehire: every 12th kill returns as a temporary ally.',
-      need: 'Reach level 8', unlocked: () => stats().bestLevel >= 8,
+      need: 'Reach wave 5', unlocked: () => stats().bestLevel >= 8 || stats().bestWave >= 5,
       apply: s => { s.maxHp -= 10; },
       onKill: (g, e) => {
         g.hired = (g.hired || 0) + 1;

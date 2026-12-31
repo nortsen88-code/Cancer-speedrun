@@ -11,7 +11,6 @@
       this.moving = false; this.walk = 0;
       this.upgrades = {};
       this.weapons = [{ id: charDef.weapon, t: 0.2, a: 0 }];
-      this.level = 1; this.xp = 0; this.xpNext = Player.need(1);
       this.dashT = 0; this.dashCd = 0; this.dashX = 0; this.dashY = 0;
       this.invuln = 1; this.hurt = 0;
       this.shieldUp = false; this.shieldT = 0;
@@ -23,7 +22,6 @@
       this.recompute();
       this.hp = this.stats.maxHp;
     }
-    static need(level) { return Math.floor(5 + level * 3 + level * level * 0.22); }
 
     recompute() {
       const s = {
@@ -157,16 +155,6 @@
         }
       } else if (this.hp < s.maxHp * 0.3 && g.onLowHp) g.onLowHp();
       return true;
-    }
-
-    gainXp(n) {
-      this.xp += n * this.stats.xpGain;
-      while (this.xp >= this.xpNext) {
-        this.xp -= this.xpNext;
-        this.level++;
-        this.xpNext = Player.need(this.level);
-        this.game.pendingLevels++;
-      }
     }
 
     draw(ctx) {

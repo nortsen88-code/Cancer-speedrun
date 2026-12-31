@@ -71,15 +71,11 @@
   /* ---------- rewards and penalties: each returns the line shown to the player ---------- */
   E.give = {
     coins(g, n) { n = Math.round(n * g.player.stats.coinGain); g.run.coins += n; return '+$' + n + ' Hush Money'; },
-    xp(g, frac) {
-      const p = g.player;
-      p.gainXp(p.xpNext * frac / p.stats.xpGain);
-      return '+' + Math.round(frac * 100) + '% of a level in XP';
-    },
-    level(g) { const p = g.player; p.gainXp((p.xpNext - p.xp) / p.stats.xpGain + 0.001); return '+1 level'; },
+    xp(g, frac) { const n = Math.round(20 * frac); g.run.coins += n; return '+$' + n; },
+    level(g) { g.run.coins += 20; return '+$20'; },
     heal(g, frac) { g.player.heal(g.player.stats.maxHp * frac); return 'Healed ' + Math.round(frac * 100) + '% HP'; },
     /* A rare-or-better upgrade choice, opened shortly after so the announcement can be read first. */
-    memo(g, n) { n = n || 1; g.after(1.2, x => { x.pendingChest += n; }); return n > 1 ? n + ' confidential memos (upgrade picks)' : 'Confidential memo (upgrade pick)'; },
+    memo(g, n) { const v = 25 * (n || 1); g.run.coins += v; return '+$' + v; },
     hat(g, id) {
       const save = CS.storage.data, hat = CS.hats[id];
       if (save.owned.includes(id)) return null;
@@ -214,7 +210,7 @@
     if (!a) {
       if (g.boss) { ev.next = Math.max(ev.next, 10); return; }
       if ((ev.next -= dt) > 0) return;
-      if (g.pendingLevels > 0 || g.pendingChest > 0 || g.state !== 'running') return;
+      if (g.state !== 'running') return;
       const def = E.pick(g);
       if (def) E.trigger(g, def.id); else ev.next = 4;
       return;

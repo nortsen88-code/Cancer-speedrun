@@ -99,7 +99,7 @@
       'Great news: your evening has been acquired.'],
     notice: 'Overtime is paid in exposure. Specifically, exposure to the staff.',
     terms: () => ({ effect: 'Staff arrive 70% more often. XP is worth 50% more while it lasts.', reward: 'Survive: $10, plus $1 per 5 kills, and heal 25%.' }),
-    start: g => temp(g, 'Overtime: more staff, +50% XP', { spawn: 1.7, xp: 1.5 }),
+    start: g => temp(g, 'Overtime: more staff, +50% money', { spawn: 1.7, xp: 1.5 }),
     objective: (g, a) => 'Overtime kills: ' + (g.run.kills - a.kills0),
     reward: (g, a) => out('Time and a Half, Minus the Time', 'Your timesheet has been rounded down to zero.', give.coins(g, 10 + Math.floor((g.run.kills - a.kills0) / 5)), give.heal(g, 0.25))
   });
@@ -152,9 +152,9 @@
       { label: 'Sign the Wellness Waiver', gain: '+20% damage for this run.', cost: 'Take 15% more damage for this run.',
         blocked: g => taken(g, 'waiver'), line: '"Wonderful. Your wellness is now legally somebody else."',
         run: g => { run(g, 'waiver', 'Wellness Waiver: +20% damage, take +15%', { damage: 1.2, hurt: 1.15 }); return ['+20% damage', 'You take 15% more damage']; } },
-      { label: 'Sign in disappearing ink', gain: '30s: +30% move speed, faster dash.', cost: '30s: -30% experience.',
+      { label: 'Sign in disappearing ink', gain: '30s: +30% move speed, faster dash.', cost: '30s: -30% money income.',
         line: '"I will pretend I did not see that. Briefly."',
-        run: g => { linger(g, 'ink', 'Disappearing ink: faster, -30% XP', 30, { speed: 1.3, dashCd: 0.65, xpGain: 0.7 }, true); return ['+30% move speed and faster dash for 30s', '-30% experience for 30s']; } },
+        run: g => { linger(g, 'ink', 'Disappearing ink: faster, -30% money', 30, { speed: 1.3, dashCd: 0.65, xpGain: 0.7 }, true); return ['+30% move speed and faster dash for 30s', '-30% money income for 30s']; } },
       { label: 'Refuse to sign', gain: 'XP worth 60% of a level.', cost: 'Staff move 20% faster for 20s.',
         line: '"That is going in your file. Your file is now sentient."',
         run: g => { linger(g, 'attitude', 'Bad attitude: staff 20% faster', 20, { enemySpeed: 1.2 }); return [give.xp(g, 0.6), 'Staff 20% faster for 20s']; } }
@@ -179,7 +179,7 @@
             reward: x => out('Mentor of the Year (Nominee)', '"You are the first person to help me. I will ruin your life again soon."', give.memo(x), give.heal(x, 0.2), give.hat(x, 'hat_cone'))
           });
         } },
-      { label: 'Take credit for his work', gain: '+1 level now.', cost: 'The printer he broke comes for you.',
+      { label: 'Take credit for his work', gain: '+$20 now.', cost: 'The printer he broke comes for you.',
         line: '"Oh. Okay. That is also what my last supervisor did."',
         run(g) {
           const s = spot(g, 140, 180), e = CS.enemies.make(g, 'printer', s.x, s.y);
@@ -205,7 +205,7 @@
             reward: x => { run(x, 'seminar', 'Certified Leader: +15% attack speed', { atkSpeed: 1.15 }); return out('Certificate of Attendance', 'You learned that leadership is a journey. Mostly to the exit.', '+15% attack speed for this run'); }
           });
         } },
-      { label: 'Accept the express promotion', gain: '+1 level now.', cost: '-15 max HP for this run.',
+      { label: 'Accept the express promotion', gain: '+$20 now.', cost: '-15 max HP for this run.',
         blocked: g => E.stacks(g, 'promoted') >= 2 ? 'No higher rung available' : g.player.stats.maxHp <= 45 ? 'You would not survive it' : null,
         line: '"Congratulations. Your salary remains a rumour."',
         run: g => { run(g, 'promoted', 'Express promotion: -15 max HP', { maxHp: -15 }, 2, false); return [give.level(g), '-15 max HP']; } },
@@ -222,7 +222,7 @@
       'To save power, we have removed all of it.'],
     notice: 'Please continue to fight responsibly in the dark.',
     terms: () => ({ effect: 'The lights go out. You see only what is close. XP is worth 75% more.', reward: 'Survive: $15 and XP.' }),
-    start: g => temp(g, 'Lights out: +75% XP', { xp: 1.75 }),
+    start: g => temp(g, 'Lights out: +75% money', { xp: 1.75 }),
     tick: g => { g.blackout = 1; },
     objective: () => 'Wait for the lights',
     drawTop(ctx, g) {
@@ -381,7 +381,7 @@
   CS.sprites.defs.e_executive = [['..kdk..kdk..', '..kkk..kkk..'], ['...kdk.kdk..', '..kkk...kkk.']].map(legs => [
     '....kkkk....', '...kggggk...', '..kggggggk..', '..kgsssssk..', '..kkkkskkk..', '..kssssssk..', '...kswwsk...',
     '..kddwywddk.', '.kdddwywdddk', '.kdkddyddkdk', '.kskddyddkyk', '..kkddkddkyy', '...kddddk...'].concat(legs));
-  CS.enemies.TYPES.executive = { name: 'Executive Vice President', sprite: 'e_executive', hp: 520, speed: 34, dmg: 15, r: 10, xp: 30, mass: 8, ai: 'event', color: '#ffd84a', unlock: 9999, weight: 0, scale: 1.7 };
+  CS.enemies.TYPES.executive = { name: 'Executive Vice President', sprite: 'e_executive', hp: 520, speed: 34, dmg: 15, r: 10, money: 30, mass: 8, ai: 'event', color: '#ffd84a', unlock: 9999, weight: 0, scale: 1.7 };
 
   const clearOut = (g, list) => { for (const e of list) if (e && !e.dead) { e.dead = true; g.ring(e.x, e.y, 22, '#8a86a0'); } };
 

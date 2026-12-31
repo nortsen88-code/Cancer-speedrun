@@ -29,7 +29,7 @@
       this.run = { kills: 0, bosses: 0, coins: 0, damage: 0, damageBy: {}, taken: 0, dashes: 0, abilities: 0, events: 0, bossKinds: [] };
       this.state = 'running';
       this.time = 0; this.spawnAcc = 0; this.waveT = 32; this.managerT = 95;
-      this.pendingLevels = 0; this.pendingChest = 0; this.over = false; this.victory = false; this.overT = 0;
+      this.over = false; this.victory = false; this.overT = 0;
       this.shakeAmt = 0; this.glitch = 0; this.enemySpeed = 1; this.blackout = 0; this.xpMult = 1;
       this.charDef = CS.characterById ? CS.characterById(opts.char) : { id: 'intern', sprite: 'intern', weapon: 'stapler' };
       this.contract = CS.contractById ? CS.contractById(opts.contract) : null;
@@ -42,8 +42,8 @@
       for (let i = 0; i < 5; i++) this.spawn('intern', 190);
     }
 
-    hpScale() { const m = this.time / 60; return (1 + 0.3 * m + 0.055 * m * m) * (1 + 0.28 * this.promotion); }
-    dmgScale() { return (1 + 0.075 * this.time / 60) * (1 + 0.16 * this.promotion); }
+    hpScale() { const w = (this.wave || 1) - 1; return (1 + 0.14 * w + 0.008 * w * w) * (1 + 0.28 * this.promotion); }
+    dmgScale() { return (1 + 0.05 * ((this.wave || 1) - 1)) * (1 + 0.16 * this.promotion); }
     quarter() { return Math.min(4, 1 + Math.floor(this.time / 105)); }
 
     update(dt, input) {
@@ -75,7 +75,6 @@
       this.delayed = this.delayed.filter(d => d.t > 0);
       due.forEach(d => d.fn(this));
       if (CS.progression) CS.progression.tick(this, dt);
-      if (!this.over && this.state === 'running' && (this.pendingLevels > 0 || this.pendingChest > 0)) this.openChoice();
     }
 
     after(t, fn) { this.delayed.push({ t, fn }); }
@@ -162,16 +161,8 @@
       }
       CS.sfx('kill');
       if (e.boss) { CS.bosses.onKill(this, e); return; }
-      this.drop('xp', e.x, e.y, e.xp);
-      if (e.elite) {
-        for (let i = 0; i < 5; i++) this.drop('coin', e.x + (this.rng() - 0.5) * 30, e.y + (this.rng() - 0.5) * 30, 2);
-        if (this.rng() < 0.45) this.drop('chest', e.x, e.y, 1);
-      } else {
-        const r = this.rng();
-        if (r < 0.035) this.drop('coin', e.x, e.y, 1);
-        else if (r < 0.043) this.drop('pizza', e.x, e.y, 25);
-        else if (r < 0.0455) this.drop('magnet', e.x, e.y, 1);
-      }
+      this.drop('coin', e.x, e.y, e.def.money * 0.4 * (e.elite ? 4 : 1));
+      if (this.rng() < 0.01) this.drop('pizza', e.x, e.y, 25);
       if (e.def.split) for (let i = 0; i < e.def.split; i++) {
         const c = CS.enemies.make(this, 'mini', e.x + (this.rng() - 0.5) * 14, e.y + (this.rng() - 0.5) * 14);
         c.kx = (this.rng() - 0.5) * 160; c.ky = (this.rng() - 0.5) * 160; c.born = 0.25;
@@ -181,14 +172,7 @@
     }
 
     drop(type, x, y, value) {
-      if (type === 'xp') {
-        const gems = this.pickups.filter(q => q.type === 'xp');
-        if (gems.length > 220) {
-          /* Too much litter: fold this gem into a distant one. */
-          const g = gems[(this.rng() * gems.length) | 0];
-          g.value += value; return;
-        }
-      }
+      if (type === 'coin' && this.pickups.length > 220) { const c = this.pickups.find(q => q.type === 'coin'); if (c) { c.value += value; return; } }
       this.pickups.push({ type, x, y, value, t: 0, pull: 0 });
     }
 
@@ -211,48 +195,10 @@
     collect(q) {
       const p = this.player;
       q.done = true;
-      if (q.type === 'xp') { p.gainXp(q.value * this.xpMult); CS.sfx('xp'); }
-      else if (q.type === 'coin') { this.run.coins += q.value; CS.sfx('coin'); }
+      if (q.type === 'coin') { const n = q.value * this.xpMult * p.stats.xpGain; this.run.coins += n; this.text(p.x, p.y - 20, '+$' + Math.ceil(n), '#ffd84a', 0.5); for (let i = 0; i < 5; i++) this.particle(p.x, p.y, '#ffd84a', Math.cos(i * 1.26) * 60, Math.sin(i * 1.26) * 60, 0.3); CS.sfx('coin'); }
       else if (q.type === 'pizza') { p.heal(q.value); this.text(p.x, p.y - 20, 'PIZZA', '#ffd84a'); CS.sfx('coin'); }
       else if (q.type === 'magnet') { this.pickups.forEach(o => { if (o.type === 'xp' || o.type === 'coin') o.pull = o.pull || 120; }); this.text(p.x, p.y - 20, 'YOINK', '#ff3b5c'); CS.sfx('coin'); }
-      else if (q.type === 'chest') { this.pendingChest++; CS.sfx('chest'); }
-    }
-
-    openChoice() {
-      const chest = this.pendingLevels <= 0;
-      const choices = CS.rollUpgrades(this, 3, chest ? 'rare' : null);
-      if (!choices.length) {
-        if (chest) this.pendingChest--; else this.pendingLevels--;
-        this.run.coins += 5; this.player.heal(10);
-        return;
-      }
-      this.state = 'levelup';
-      this.choice = { chest, choices };
-      CS.sfx('level');
-      if (CS.ui) CS.ui.levelUp(this);
-    }
-
-    choose(index) {
-      if (this.state !== 'levelup' || !this.choice) return false;
-      const u = index === -1 ? null : this.choice.choices[index];
-      if (index !== -1 && !u) return false;
-      if (this.choice.chest) this.pendingChest--; else this.pendingLevels--;
-      this.choice = null;
-      this.state = 'running';
-      if (u) this.player.addUpgrade(u.id);
-      else { this.player.heal(this.player.stats.maxHp * 0.15); }
-      this.player.invuln = Math.max(this.player.invuln, 0.6);
-      if (this.pendingLevels > 0 || this.pendingChest > 0) this.openChoice();
-      if (this.state === 'running' && CS.ui) CS.ui.close();
-      return true;
-    }
-
-    reroll() {
-      if (this.state !== 'levelup' || this.rerolls <= 0) return false;
-      this.rerolls--;
-      this.choice.choices = CS.rollUpgrades(this, 3, this.choice.chest ? 'rare' : null);
-      if (CS.ui) CS.ui.levelUp(this);
-      return true;
+      else if (q.type === 'chest') { this.run.coins += 25; CS.sfx('coin'); }
     }
 
     end(victory) {
