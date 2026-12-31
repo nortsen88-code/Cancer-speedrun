@@ -87,9 +87,15 @@
     const ids = Object.keys(CS.combat.WEAPONS).filter(id => id !== g.player.weapons[0].id), id = ids[g.rng() * ids.length | 0];
     g.stock = [{ kind: 'weapon', id, name: CS.combat.WEAPONS[id].name, desc: 'Second weapon.' }, ITEMS[2], ITEMS[5]].map(o => Object.assign({ kind: 'item' }, o, { price: 20, flat: true }));
   }
+  /* One rule for both the button and the purchase, whatever the rarity. */
+  function blocked(g, o) {
+    const p = g.player;
+    if (o.kind === 'weapon') { const w = p.weapons.find(x => x.id === o.id); return w ? ((w.lv || 1) >= 4 ? 'MAX LEVEL' : '') : (p.weapons.length >= MAX ? 'SLOTS FULL: sell a weapon' : ''); }
+    return o.kind === 'up' && (p.upgrades[o.id] || 0) >= CS.upgradeById(o.id).max ? 'MAX STACKS' : '';
+  }
   function buy(g, i) {
     const o = g.stock[i], p = g.player;
-    if (!o || wallet(g) < price(g, o)) return;
+    if (!o || wallet(g) < price(g, o) || blocked(g, o)) return;
     const cost = price(g, o);
     if (o.kind === 'weapon') {
       const w = p.weapons.find(x => x.id === o.id);
@@ -129,13 +135,14 @@
       return '<button class="slot' + (n === i ? ' on' : '') + '" data-shop="sel:' + n + '">' + code + art(q) + '<b>' + q.name + '</b><span style="color:' + (RC[q.rarity] || '#d9d6ea') + '">● ' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small><span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? ' · NO FUNDS' : '') + '</span></button>';
     }).join('');
     box.innerHTML = '<div class="vm"><h2>LUNG INC. VEND-O-MAT</h2><div class="glass">' + slots + '</div><div class="panel"><div class="lcd' + (short > 0 ? ' bad' : '') + '">HUSH MONEY $' + wallet(g) + '<br>' +
-      (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (g.wave ? '' : '<br>Pick one to start.') + '</div><div class="keys">' +
-      key('buy:' + i, g.ask === i ? 'CONFIRM' : 'BUY', 'buy', !o || short > 0) +
+      (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (o && blocked(g, o) ? '<br>' + blocked(g, o) : '') + (g.wave ? '' : '<br>Pick one to start.') + '</div><div class="keys">' +
+      key('buy:' + i, g.ask === i ? 'CONFIRM' : 'BUY', 'buy', !o || short > 0 || !!blocked(g, o)) +
       key('lock:' + i, g.locked[i] ? 'UNLOCK' : 'LOCK', '', !g.wave || !o) +
       key('roll', 'REROLL' + (g.wave ? ' $' + (3 + g.rolls * 3) : ''), '', !g.wave || wallet(g) < 3 + g.rolls * 3) +
       '</div></div><div class="tray">PUSH</div></div><div class="load"><b>LOADOUT · weapons ' + p.weapons.length + '/' + MAX + '</b>' +
       p.weapons.map((w, n) => '<p>' + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (n ? key('sw:' + n, 'Sell $' + 15 * (w.lv || 1)) : '<span>starter</span>') + '</p>').join('') +
       (p.items || []).map((q, n) => '<p>' + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
+      (p.boons || []).map(id => '<p style="color:var(--vio)">' + CS.bossRewards[id][1] + '<span>' + CS.bossRewards[id][2] + '</span></p>').join('') +
       Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>×' + p.upgrades[id] + '</span></p>').join('') +
       (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';
     box.style.display = 'block';
@@ -155,7 +162,7 @@
     if (a === 'buy' && g.ask !== i) { g.ask = wallet(g) >= price(g, g.stock[i]) ? i : null; return draw(g); }
     g.ask = null;
     if (a === 'sel') g.sel = i;
-    if (a === 'buy') { const q = g.stock[i], ok = q && wallet(g) >= price(g, q) && !(q.kind === 'weapon' && (p.weapons.find(w => w.id === q.id) ? p.weapons.find(w => w.id === q.id).lv >= 4 : p.weapons.length >= MAX)); if (ok) dispense(i); buy(g, i); if (g.state !== 'shop') return; }
+    if (a === 'buy') { const q = g.stock[i]; if (q && wallet(g) >= price(g, q) && !blocked(g, q)) dispense(i); buy(g, i); if (g.state !== 'shop') return; }
     if (a === 'lock') g.locked[i] = g.locked[i] ? null : g.stock[i];
     if (a === 'roll' && wallet(g) >= 3 + g.rolls * 3) { g.spent += 3 + g.rolls++ * 3; roll(g); }
     if (a === 'sw' && i) { g.spent -= 15 * (p.weapons[i].lv || 1); p.weapons.splice(i, 1); }
