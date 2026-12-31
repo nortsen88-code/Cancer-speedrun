@@ -1,0 +1,11 @@
+.roster{width:min(960px,100%);margin:auto;padding:12px;box-sizing:border-box}
+.roster nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.roster nav [aria-pressed=true]{border-color:#8dff3f}
+.roster>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.emp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;min-width:0;background:#12151a;color:#e8ece6;border:2px solid #8dff3f;border-radius:0;font:12px monospace;text-transform:none}
+.emp img{width:48px;image-rendering:pixelated}
+.emp.locked{border:2px dashed #555c52;color:#9aa398}
+.emp.new{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}
+.emp em{color:#ffd84a}
+#hire{position:fixed;z-index:99;left:50%;top:12%;transform:translateX(-50%);width:min(280px,90vw);display:none;background:#12151a;border:3px solid #ffd84a;color:#e8ece6;font:14px monospace;text-align:center;padding:10px;pointer-events:none}
+#hire.on{display:block}#hire b,#hire small{display:block;color:#ffd84a}
