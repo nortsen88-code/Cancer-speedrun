@@ -55,10 +55,20 @@
         P('Hostile takeover', 'If I cannot own it, nobody stands on it.', 2.6, A.takeover, A.dividends, A.takeover, A.buyout)],
       move(g, e, d, a) { return a + Math.sin(g.time * 3) * 0.9; } }
   };
-  const ORDER = Object.keys(DEFS);
+  A.splice = (g, e) => summon(g, e, 'specimen', 4);
+  A.helix = (g, e) => { e.spin = (e.spin || 0) + 0.4; for (let i = 0; i < 3; i++) warn(g, { shape: 'line', x: e.x, y: e.y, a: e.spin + i * TAU / 3, len: 380, w: 22, t: 1.2, delay: i * 0.25, color: '#c677ff', label: i ? '' : 'CALIBRATING' }); };
+  A.serum = (g, e) => fan(g, e, 14, TAU / 14, g.rng(), 90, 'form', 'Experimental serum');
+  A.quarantine = g => { g.limit = { x: g.player.x, y: g.player.y, r: 125, warn: 1.5, t: 5 }; };
+  A.pounce = (g, e) => charge(g, e, 360, 'POUNCE');
+  DEFS.subject = { name: 'Subject Zero', sub: 'The product, unsupervised', sprite: 'b_subject', scale: 3, hp: 11000, speed: 36, color: '#c677ff',
+    prize: 'isotope', achievement: 'Trial Terminated',
+    phases: [P('Trial one', 'I was a very promising flavour.', 2.6, A.serum, A.helix),
+      P('Side effects', 'Some of me got out.', 2.6, A.splice, A.helix, A.serum, A.pounce),
+      P('Recall', 'Nobody leaves the study.', 2.3, A.quarantine, A.helix, A.serum, A.pounce)],
+    move(g, e, d, a) { return d > 90 ? a : a - 1.6; } };
 
   function spawn(g, id) {
-    const d = DEFS[id], p = g.player, hp = d.hp * (1 + 0.8 * Math.floor(g.run.bosses / 3)) * (1 + 0.3 * g.promotion);
+    const d = DEFS[id], p = g.player, hp = d.hp * (1 + 0.8 * Math.floor(g.run.bosses / 3)) * (1 + 0.3 * g.promotion) * g.world.bossHp;
     const e = { type: id, def: { color: d.color }, boss: true, bd: d, name: d.name, x: p.x, y: p.y > 200 ? p.y - 90 : p.y + 90, r: 6 * d.scale, hp, maxHp: hp,
       dmg: 16 * g.dmgScale(), speed: d.speed, mass: 30, kx: 0, ky: 0, flash: 0, slowT: 0, slow: 0, stunT: 0, marked: 0, ally: 0, buffT: 0, born: 1.5, anim: 0, t: 0, phase: 0, i: 0, cd: 2, trans: 0, hold: 0, armor: 0 };
     g.enemies.push(e); g.boss = e; g.bossAlive = true;
@@ -100,7 +110,7 @@
 
   function update(g, dt) {
     const p = g.player;
-    if (!g.boss && (g.bossT -= dt) <= 0) spawn(g, ORDER[g.run.bosses % 3]);
+    if (!g.boss && (g.bossT -= dt) <= 0) spawn(g, g.world.boss);
     for (const t of g.tele) {
       if (t.delay > 0) { t.delay -= dt; continue; }
       if (t.t > 0) {
@@ -136,7 +146,7 @@
     const first = !save.stats.bossKinds[e.type];
     save.stats.bosses++; save.stats.bossKinds[e.type] = 1; save.achievements[d.achievement] = true; CS.storage.save();
     g.death = { x: e.x, y: e.y, t: 2, sprite: d.sprite, scale: d.scale, type: e.type };
-    const colors = { manager: ['#f4f1ff', '#ff8a2a'], compliance: ['#f4f1ff', '#d0475a'], shareholder: ['#ffd84a', '#a67c12'] }[e.type];
+    const colors = { manager: ['#f4f1ff', '#ff8a2a'], compliance: ['#f4f1ff', '#d0475a'], shareholder: ['#ffd84a', '#a67c12'] }[e.type] || ['#7dff5a', '#b45cff'];
     for (let i = 0; i < 90; i++) { const a = g.rng() * TAU, v = 40 + g.rng() * 180; g.particle(e.x, e.y, colors[i % 2], Math.cos(a) * v, Math.sin(a) * v, 0.6 + g.rng(), 3); }
     g.drop('coin', e.x, e.y, 60); g.drop('pizza', e.x + 24, e.y, 50);
     for (let i = 0; i < 8; i++) g.drop('coin', e.x + Math.cos(i) * 30, e.y + Math.sin(i) * 30, 3);
@@ -180,7 +190,7 @@
       else if (k.type === 'compliance') { const img = CS.sprites.get(k.sprite), s = k.scale; for (let i = 0; i < img.height; i++) ctx.drawImage(img, 0, i, img.width, 1, -img.width * s / 2 + (i % 2 ? 1 : -1) * u * 70, (i - img.height / 2) * s, img.width * s, s); }
       else { ctx.scale(1 + u, Math.max(0.05, 1 - u * 1.4)); CS.sprites.draw(ctx, k.sprite, 0, 0, { scale: k.scale }); }
       ctx.restore();
-      CS.pixelText(ctx, { manager: 'CALENDAR CLEARED', compliance: 'VOID', shareholder: 'LIQUIDATED' }[k.type], k.x, k.y - 40 - u * 20, '#ffd84a', 2);
+      CS.pixelText(ctx, { manager: 'CALENDAR CLEARED', compliance: 'VOID', shareholder: 'LIQUIDATED' }[k.type] || 'CONTAINED', k.x, k.y - 40 - u * 20, '#ffd84a', 2);
     }
   }
 
@@ -191,6 +201,7 @@
   trophy('manager', 'pep', 'Pep Talk', 'hr', 'Every 6s, stun nearby enemies.', 'So inspiring they cannot move.');
   trophy('compliance', 'redstamp', 'Rejection Stamp', 'safety', 'Every 3s, stamp the nearest enemy for area damage.', 'Denied, with force.');
   trophy('shareholder', 'dividend', 'Quarterly Dividend', 'finance', 'Every 10s, heal 5% and gain Hush Money.', 'Money for existing.');
+  CS.upgrades.push({ id: 'isotope', name: 'Unstable Isotope', rarity: 'epic', max: 1, tag: 'safety', desc: '+20% area.', flavor: 'Do not lick.', apply: s => { s.area *= 1.2; }, available: () => !!CS.storage.data.stats.bossKinds.subject });
   const tick = CS.tickBuilds;
   CS.tickBuilds = (g, dt) => {
     tick(g, dt);

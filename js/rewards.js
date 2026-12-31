@@ -3,6 +3,7 @@
   const R = {
     manager: ['The Middle Manager', 'Executive Efficiency', '+25% attack speed.', s => { s.atkSpeed *= 1.25; }],
     compliance: ['The Compliance Department', 'Regulatory Immunity', '+15% armor, +25 max HP.', s => { s.armor = Math.min(0.6, s.armor + 0.15); s.maxHp += 25; }],
+    subject: ['Subject Zero', 'Mutagen Sample', '+20% damage.', s => { s.damage *= 1.2; }],
     shareholder: ['The Shareholder', 'Hostile Acquisition', '+30% damage, +10% critical chance.', s => { s.damage *= 1.3; s.crit += 0.1; }]
   };
   CS.bossRewards = R;

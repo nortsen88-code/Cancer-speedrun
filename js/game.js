@@ -34,16 +34,19 @@
       this.charDef = CS.characterById ? CS.characterById(opts.char) : { id: 'intern', sprite: 'intern', weapon: 'stapler' };
       this.contract = CS.contractById ? CS.contractById(opts.contract) : null;
       this.player = new CS.Player(this, this.charDef, this.contract);
+      const wi = CS.worldIndex(opts.world);
+      this.world = CS.worlds[CS.unlocked(wi) ? wi : 0];
+      if (CS.storage.data.worlds.done.office) this.run.coins += 20;
       this.makeLights();
       if (this.contract && this.contract.start) this.contract.start(this);
       if (this.charDef.start) this.charDef.start(this);
       if (CS.events) CS.events.init(this);
       if (CS.bosses) CS.bosses.init(this);
-      for (let i = 0; i < 5; i++) this.spawn('intern', 190);
+      for (let i = 0; i < 5; i++) this.spawn(this.world.roster[0][0], 190);
     }
 
-    hpScale() { const w = (this.wave || 1) - 1; return (1 + 0.14 * w + 0.008 * w * w) * (1 + 0.28 * this.promotion); }
-    dmgScale() { return (1 + 0.05 * ((this.wave || 1) - 1)) * (1 + 0.16 * this.promotion); }
+    hpScale() { const w = (this.wave || 1) - 1; return (1 + 0.14 * w + 0.008 * w * w) * (1 + 0.28 * this.promotion) * this.world.mult; }
+    dmgScale() { return (1 + 0.05 * ((this.wave || 1) - 1)) * (1 + 0.16 * this.promotion) * (1 + (this.world.mult - 1) * 0.5); }
     quarter() { return Math.min(4, 1 + Math.floor(this.time / 105)); }
 
     update(dt, input) {
@@ -161,7 +164,7 @@
       }
       CS.sfx('kill');
       if (e.boss) { CS.bosses.onKill(this, e); return; }
-      this.drop('coin', e.x, e.y, e.def.money * 0.4 * (e.elite ? 4 : 1));
+      this.drop('coin', e.x, e.y, e.def.money * 0.4 * (e.elite ? 4 : 1) * this.world.coin);
       if (this.rng() < 0.01) this.drop('pizza', e.x, e.y, 25);
       if (e.def.split) for (let i = 0; i < e.def.split; i++) {
         const c = CS.enemies.make(this, 'mini', e.x + (this.rng() - 0.5) * 14, e.y + (this.rng() - 0.5) * 14);
@@ -235,7 +238,7 @@
       this.lights = [];
       let i = 0;
       for (let x = 150; x < this.W; x += 300) for (let y = 130; y < this.H; y += 260)
-        this.lights.push({ x: x + ((i * 53) % 70) - 35, y: y + ((i * 31) % 60) - 30, c: NEON[i++ % 3] });
+        this.lights.push({ x: x + ((i * 53) % 70) - 35, y: y + ((i * 31) % 60) - 30, c: this.world.lights[i++ % 3] });
     }
 
     makeFloor() {
@@ -249,7 +252,7 @@
         for (let k = 0; k < 3; k++) if (r() < 0.5) { g.fillStyle = r() < 0.5 ? '#100d1b' : '#2a2540'; g.fillRect(x + (r() * 30 | 0), y + (r() * 30 | 0), 1 + (r() * 2 | 0), 1); }
       }
       /* cubicle carpets, desks and monitors (decoration only) */
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < (this.world.paint ? 0 : 34); i++) {
         const x = 50 + r() * (this.W - 140) | 0, y = 60 + r() * (this.H - 140) | 0;
         g.fillStyle = 'rgba(76,36,112,.22)'; g.fillRect(x, y, 56, 40);
         g.strokeStyle = '#3a3058'; g.strokeRect(x + 0.5, y + 0.5, 55, 39);
@@ -258,9 +261,11 @@
         g.fillStyle = r() < 0.5 ? '#2a7a36' : '#23457a'; g.fillRect(x + 17, y + 10, 11, 7);
         g.fillStyle = '#d9d6ea'; if (r() < 0.7) g.fillRect(x + 32, y + 11, 6, 8);
       }
+      if (this.world.paint) this.world.paint(g, r);
+      for (const [x, y] of this.world.obstacles) this.world.block(g, x, y);
       g.save(); g.globalAlpha = 0.13; g.fillStyle = '#7dff5a'; g.textAlign = 'center';
       g.font = 'bold 60px monospace'; g.fillText('LUNG INC.', this.W / 2, this.H / 2 - 60);
-      g.font = 'bold 16px monospace'; g.fillText('BREATHE EASY. WE OWN THE AIR RIGHTS.', this.W / 2, this.H / 2 - 36);
+      g.font = 'bold 16px monospace'; g.fillText(this.world.name.toUpperCase(), this.W / 2, this.H / 2 - 36);
       g.restore();
       /* walls with hazard striping */
       g.fillStyle = '#0a0712'; g.fillRect(0, 0, this.W, 18); g.fillRect(0, this.H - 12, this.W, 12); g.fillRect(0, 0, 12, this.H); g.fillRect(this.W - 12, 0, 12, this.H);

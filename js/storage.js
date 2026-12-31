@@ -17,6 +17,7 @@ window.CS = window.CS || {};
       bestPromotion: 0, chars: {}, picks: {}, synergies: {}, bossKinds: {}
     },
     daily: { lastClaim: '' },
+    worlds: { done: {}, best: {} },
     promotion: 0,
     last: { char: 'intern', contract: 'standard' },
     settings: { sfx: 0.6, music: 0.35, shake: true, crt: true, numbers: true }

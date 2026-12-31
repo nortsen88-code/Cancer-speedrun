@@ -17,7 +17,7 @@
 
   function start() {
     CS.ui.reset(); keys.clear(); mouse = null; paused = false;
-    main.game = new CS.Game({ char: CS.storage.data.last.char });
+    main.held = null; main.game = new CS.Game({ char: CS.storage.data.last.char, world: CS.storage.data.last.world });
   }
   function setPaused(v) {
     const g = main.game;
@@ -76,8 +76,11 @@
     b.blur();
     if (act === 'start') start();
     else if (act === 'chars') CS.ui.characters();
-    else if (act === 'char') { CS.storage.data.last.char = arg; CS.storage.save(); start(); }
-    else if (act === 'menu') { main.game = null; paused = false; CS.ui.menu(); }
+    else if (act === 'char') { CS.storage.data.last.char = arg; CS.storage.save(); CS.ui.worlds(); }
+    else if (act === 'worlds') { main.game = main.held = null; paused = false; CS.ui.worlds(); }
+    else if (act === 'deploy') { if (CS.unlocked(CS.worldIndex(arg))) { CS.storage.data.last.world = arg; CS.storage.save(); start(); } }
+    else if (act === 'continue') { if (main.held) { main.game = main.held; main.held = null; paused = true; CS.ui.pause(main.game); } }
+    else if (act === 'menu') { const g = main.game; if (g && !g.over && g.state === 'paused') main.held = g; main.game = null; paused = false; CS.ui.menu(); }
     else if (act === 'pause') setPaused(true);
     else if (act === 'resume') setPaused(false);
     else if (act === 'pick') { if (performance.now() - CS.ui.openedAt > 350) main.game.choose(Number(arg)); }

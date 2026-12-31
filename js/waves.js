@@ -31,16 +31,16 @@
   function begin(g) {
     g.wave = (g.wave || 0) + 1;
     g.waveLeft = Math.min(60, 20 + g.wave * 2);
-    g.bossNeed = g.run.bosses + (g.wave % 5 ? 0 : 1); g.bossT = g.wave % 5 ? Infinity : 3;
+    g.bossNeed = g.run.bosses + (g.wave === 20 ? 1 : 0); g.bossT = g.wave === 20 ? 3 : Infinity;
     g.spawnAcc = 0; g.state = 'running';
-    g.banner('WAVE ' + g.wave + ' / 20', g.wave % 5 === 0 ? 'A senior colleague is attending.' : g.wave % 7 === 0 ? 'Elite review.' : '');
+    g.banner('WAVE ' + g.wave + ' / 20', g.wave === 20 ? 'The department head will see you.' : [7, 10, 14, 15].includes(g.wave) ? 'Elite review.' : g.world.name);
   }
   G.direct = function (dt) {
     if (!this.wave) { this.spent = -20; this.locked = []; this.rolls = 0; this.state = 'between'; return; }
     const w = this.wave, boss = this.enemies.some(e => e.boss);
     this.spawnAcc += (1 + w * 0.45) * (boss ? 0.3 : 1) * (this.ev ? this.ev.spawnMult : 1) * dt;
     while (this.spawnAcc >= 1) { this.spawnAcc--; if (this.enemies.length < Math.min(120, 20 + w * 6)) this.spawn(this.pickType()); }
-    if (w % 7 === 0 && !this.eliteDone) { this.eliteDone = w; for (let i = 0; i < w / 7 + 1; i++) this.spawn('manager'); }
+    if ([7, 10, 14, 15].includes(w) && !this.eliteDone) { this.eliteDone = w; for (let i = 0; i < Math.floor(w / 7) + 1; i++) { const e = this.spawn(this.world.elite); if (!e.elite) { e.elite = true; e.hp = e.maxHp = e.hp * 3; } } }
     if (this.eliteDone !== w) this.eliteDone = 0;
     this.waveLeft -= dt;
     if (this.waveLeft <= 0 && !boss && this.run.bosses >= this.bossNeed) finish(this);

@@ -161,7 +161,8 @@
         }
         break;
       default:
-        move(e, dx, dy, sp, dt);
+        if (CS.AI && CS.AI[e.def.ai]) CS.AI[e.def.ai](g, e, dt, { dx, dy, d, sp, move, shoot });
+        else move(e, dx, dy, sp, dt);
     }
   }
 
