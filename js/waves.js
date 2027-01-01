@@ -135,6 +135,13 @@
     return '<svg class="mark" viewBox="0 0 ' + x + ' 10" role="img" aria-label="VEND-O-MAT"><path class="cast" transform="translate(1 1)" d="' + d + '"/><path class="face" d="' + d + '"/><path class="shine" d="' + d + '"/></svg>';
   })();
   const key = (a, t, cls, off) => '<button class="key ' + (cls || '') + '" data-shop="' + a + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
+  /* desktop-only readout; hidden under 601px by shop.css */
+  function spec(g) {
+    const s = g.player.stats, pc = v => Math.round(v * 100) + '%';
+    const rows = a => a.map(r => '<p>' + r[0] + '<span>' + r[1] + '</span></p>').join('');
+    return '<div class="spec"><b>SHIFT REPORT</b>' + rows([['Next wave', (g.wave || 0) + 1], ['Reroll', g.wave ? '$' + (3 + g.rolls * 3) : 'after wave 1'], ['Held bays', g.locked.filter(Boolean).length]]) +
+      '<b>EMPLOYEE FILE</b>' + rows([['Max HP', Math.round(s.maxHp)], ['Damage', pc(s.damage)], ['Attack speed', pc(s.atkSpeed)], ['Crit chance', pc(s.crit)], ['Crit damage', 'x' + +s.critMult.toFixed(2)], ['Move speed', Math.round(s.speed)], ['Armor', pc(s.armor)], ['Dodge', pc(s.dodge)], ['Pickup range', Math.round(s.pickup)]]) + '</div>';
+  }
   function draw(g) {
     const p = g.player;
     CS.gearSync(g);
@@ -158,7 +165,7 @@
       (p.boons || []).map(id => '<p style="color:var(--vio)">' + CS.bossRewards[id][1] + '<span>' + CS.bossRewards[id][2] + '</span></p>').join('') +
       Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>x' + p.upgrades[id] + '</span></p>').join('') +
       CS.gearActive(p).map(y => '<p style="color:#ffd84a">' + y.name + '<span>' + y.desc + '</span></p>').join('') +
-      (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';
+      (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>' + spec(g);
     box.style.display = 'block';
   }
   function dispense(n) {
