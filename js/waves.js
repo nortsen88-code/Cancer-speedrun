@@ -121,9 +121,19 @@
     const c = RC[o.rarity] || '#d9d6ea';
     const body = o.kind === 'weapon'
       ? '<path fill="#aeb6bd" stroke="' + c + '" stroke-width="2" d="' + (GUN[o.id] || 'M5 18h30v-6h10v22H35v-6H22l-4 14h-9l4-14H5z') + '"/>'
-      : '<path fill="#4a3d63" stroke="' + c + '" stroke-width="2" d="M11 8l4-4 4 4 5-4 5 4 4-4 4 4v34l-4 4-4-4-5 4-5-4-4 4-4-4z"/><path fill="#e8e0bd" d="M13 17h22v17H13z"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + o.name.split(' ').map(w => w[0]).join('').slice(0, 3) + '</text>';
+      : '<path fill="#000" d="M6 0h36v48H6z"/><path fill="' + c + '" d="M12 6h24v36H12z"/><path fill="#e8e0bd" d="M12 18h24v18H12z"/><path fill="#000" d="M21 21h6v3h3v6h-3v3h-6v-3h-3v-6h3z"/>';
     return '<svg viewBox="0 0 48 48" aria-hidden="true">' + body + '</svg>';
   }
+  /* VEND-O-MAT wordmark: heavy 7x9 letters, one rect per run of pixels */
+  const L = { V: '63 63 63 63 63 36 36 1c 1c', E: '7f 7f 60 60 7e 60 60 7f 7f', N: '63 73 73 7b 6f 6f 67 67 63', D: '7c 7e 67 63 63 63 67 7e 7c', O: '3e 7f 63 63 63 63 63 7f 3e', M: '63 77 7f 6b 63 63 63 63 63', A: '1c 3e 63 63 7f 7f 63 63 63', T: '7f 7f 1c 1c 1c 1c 1c 1c 1c', '-': '0 0 0 70 70 0 0 0 0' };
+  const MARK = (() => {
+    let x = 0, d = '';
+    for (const ch of 'VEND-O-MAT') {
+      L[ch].split(' ').forEach((h, y) => (parseInt(h, 16).toString(2).padStart(7, '0').match(/1+/g) ? [...parseInt(h, 16).toString(2).padStart(7, '0').matchAll(/1+/g)] : []).forEach(r => { d += 'M' + (x + r.index) + ' ' + y + 'h' + r[0].length + 'v1h-' + r[0].length + 'z'; }));
+      x += ch === '-' ? 4 : 8;
+    }
+    return '<svg class="mark" viewBox="0 0 ' + x + ' 10" role="img" aria-label="VEND-O-MAT"><path class="cast" transform="translate(1 1)" d="' + d + '"/><path class="face" d="' + d + '"/><path class="shine" d="' + d + '"/></svg>';
+  })();
   const key = (a, t, cls, off) => '<button class="key ' + (cls || '') + '" data-shop="' + a + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
   function draw(g) {
     const p = g.player;
@@ -131,21 +141,22 @@
     if (!g.stock[g.sel]) g.sel = Math.max(0, g.stock.findIndex(Boolean));
     const i = g.sel, o = g.stock[i], short = o ? price(g, o) - wallet(g) : 0;
     const slots = [0, 1, 2, 3].map(n => {
-      const q = g.stock[n], code = '<span class="code">A' + (n + 1) + (g.locked[n] ? ' 🔒' : '') + '</span>';
-      if (!q) return '<div class="slot">' + code + '<small><br><br>SOLD OUT</small></div>';
+      const q = g.stock[n], code = '<span class="code">A' + (n + 1) + (g.locked[n] ? ' HELD' : '') + '</span>';
+      if (!q) return '<div class="slot empty">' + code + '<i class="coil"></i><em>SOLD OUT</em></div>';
       const no = wallet(g) < price(g, q);
-      return '<button class="slot' + (n === i ? ' on' : '') + '" data-shop="sel:' + n + '">' + code + art(q) + '<b>' + q.name + '</b><span style="color:' + (RC[q.rarity] || '#d9d6ea') + '">● ' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small>' + (CS.gearCompletes(p, q) ? '<small style="color:#ffd84a">Completes ' + CS.gearCompletes(p, q).name + '</small>' : '') + '<span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? ' · NO FUNDS' : '') + '</span></button>';
+      return '<button class="slot k-' + q.kind + (n === i ? ' on' : '') + (no ? ' poor' : '') + (g.locked[n] ? ' held' : '') + (q.rarity ? ' r-' + q.rarity : '') + '" style="--rc:' + (RC[q.rarity] || '#d9d6ea') + '" data-shop="sel:' + n + '">' + code + '<span class="pack">' + art(q) + '</span><i class="coil"></i><b>' + q.name + '</b><span class="rar">' + '<u style="--n:' + (Object.keys(RC).indexOf(q.rarity) + 1) + '"></u>' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small>' + (CS.gearCompletes(p, q) ? '<small style="color:#ffd84a">Completes ' + CS.gearCompletes(p, q).name + '</small>' : '') + '<span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? '<i>NO FUNDS</i>' : '') + '</span></button>';
     }).join('');
-    box.innerHTML = '<div class="vm"><h2>LUNG INC. VEND-O-MAT</h2><div class="glass">' + slots + '</div><div class="panel"><div class="lcd' + (short > 0 ? ' bad' : '') + '">HUSH MONEY $' + wallet(g) + '<br>' +
-      (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (o && blocked(g, o) ? '<br>' + blocked(g, o) : '') + (g.wave ? '' : '<br>Pick one to start.') + '</div><div class="keys">' +
+    box.innerHTML = '<div class="vm"><h2 class="plate"><small>LUNG INC.</small>' + MARK + '<span>MODEL VM-98 · UNIT 0451</span></h2><div class="glass">' + slots + '</div><div class="panel"><div class="lcd' + (short > 0 ? ' bad' : '') + '"><div class="cash">HUSH MONEY <b>$' + wallet(g) + '</b></div>' +
+      (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (o && blocked(g, o) ? '<br>' + blocked(g, o) : '') + (g.wave ? '' : '<br>Pick one to start.') + (o && g.ask === i ? '<br>Press CONFIRM to dispense.' : '') + '</div><div class="pad">' +
+      [0, 1, 2, 3].map(n => key('sel:' + n, 'A' + (n + 1), n === i ? 'lit' : '', !g.stock[n])).join('') + '<span class="coin" aria-hidden="true">$</span></div><div class="keys">' +
       key('buy:' + i, g.ask === i ? 'CONFIRM' : 'BUY', 'buy', !o || short > 0 || !!blocked(g, o)) +
-      key('lock:' + i, g.locked[i] ? 'UNLOCK' : 'LOCK', '', !g.wave || !o) +
+      key('lock:' + i, g.locked[i] ? 'UNLOCK' : 'LOCK', g.locked[i] ? 'amber' : '', !g.wave || !o) +
       key('roll', 'REROLL' + (g.wave ? ' $' + (3 + g.rolls * 3) : ''), '', !g.wave || wallet(g) < 3 + g.rolls * 3) +
-      '</div></div><div class="tray">PUSH</div></div><div class="load"><b>LOADOUT · weapons ' + p.weapons.length + '/' + MAX + '</b>' +
+      '</div></div><div class="plates" aria-hidden="true"><span class="maker">NO REFUNDS<br>NO APPEALS</span><span class="warn">DO NOT ROCK<br>OR TILT</span></div><div class="tray">PUSH</div><div class="feet"></div></div><div class="load"><b>LOADOUT · weapons ' + p.weapons.length + '/' + MAX + '</b>' +
       p.weapons.map((w, n) => '<p>' + CS.art[w.id] + CS.combat.WEAPONS[w.id].name + ' L' + (w.lv || 1) + (n ? key('sw:' + n, 'Sell $' + 15 * (w.lv || 1)) : '<span>starter</span>') + '</p>').join('') +
       (p.items || []).map((q, n) => '<p>' + CS.art[q.id] + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
       (p.boons || []).map(id => '<p style="color:var(--vio)">' + CS.bossRewards[id][1] + '<span>' + CS.bossRewards[id][2] + '</span></p>').join('') +
-      Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>×' + p.upgrades[id] + '</span></p>').join('') +
+      Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>x' + p.upgrades[id] + '</span></p>').join('') +
       CS.gearActive(p).map(y => '<p style="color:#ffd84a">' + y.name + '<span>' + y.desc + '</span></p>').join('') +
       (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';
     box.style.display = 'block';
