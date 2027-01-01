@@ -74,24 +74,4 @@
   Object.assign(CS.PRICE, { hammer: [50, 'rare'], printer: [60, 'epic'], drill: [45, 'rare'], pointer: [50, 'rare'], overdue: [45, 'uncommon'], terminator: [65, 'epic'] });
 
 
-  /* name: [start Hz, end Hz, wave, seconds] */
-  const S = { shoot: [520, 260, 'square', 0.06], swing: [300, 90, 'triangle', 0.12], hit: [180, 120, 'square', 0.03], boom: [110, 30, 'sawtooth', 0.25],
-    hammer: [80, 35, 'square', 0.3], print: [900, 850, 'square', 0.03], drill: [140, 170, 'sawtooth', 0.08], laser: [1600, 300, 'sine', 0.15], stamp: [220, 70, 'triangle', 0.08], fired: [600, 100, 'sawtooth', 0.3] };
-  let ac, muted = false;
-  const last = {};
-  CS.audio = { play(n) {
-    const s = S[n], AC = window.AudioContext || window.webkitAudioContext;
-    if (muted || !s || !AC) return;
-    ac = ac || new AC(); if (ac.state === 'suspended') ac.resume();
-    const t = ac.currentTime; if (t - (last[n] || -1) < 0.05) return; last[n] = t;
-    const o = ac.createOscillator(), v = ac.createGain();
-    o.type = s[2]; o.frequency.setValueAtTime(s[0], t); o.frequency.exponentialRampToValueAtTime(s[1], t + s[3]);
-    v.gain.setValueAtTime(0.04, t); v.gain.exponentialRampToValueAtTime(0.001, t + s[3]);
-    o.connect(v).connect(ac.destination); o.start(t); o.stop(t + s[3]);
-  } };
-  const btn = document.createElement('button');
-  btn.textContent = 'SOUND ON';
-  btn.style.cssText = 'position:fixed;left:50%;bottom:2px;transform:translateX(-50%);z-index:99;font:10px monospace;opacity:.6';
-  btn.onclick = () => { muted = !muted; btn.textContent = muted ? 'SOUND OFF' : 'SOUND ON'; btn.blur(); };
-  document.body.appendChild(btn);
 })(window.CS);

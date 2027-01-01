@@ -72,7 +72,8 @@
     settings() {
       const o = CS.storage.data.settings;
       const toggle = (k, label) => '<button data-act="set:' + k + '" class="toggle" aria-pressed="' + !!o[k] + '">' + label + '<b>' + (o[k] ? 'On' : 'Off') + '</b></button>';
-      open('Workstation settings', toggle('shake', 'Screen shake and glitch') + toggle('crt', 'CRT scanlines') + toggle('numbers', 'Damage numbers') + btn('back', 'Back', 'primary'));
+      const vol = (k, label) => '<button data-act="vol:' + k + '" class="toggle">' + label + '<b>' + Math.round(o[k] * 100) + '%</b></button>';
+      open('Workstation settings', vol('music', 'Music and ambience') + vol('sfx', 'Sound effects') + toggle('shake', 'Screen shake and glitch') + toggle('crt', 'CRT scanlines') + toggle('numbers', 'Damage numbers') + btn('back', 'Back', 'primary'));
     },
 
     hud(g) {
@@ -94,7 +95,7 @@
 
     pause(g) {
       const owned = Object.entries(g.player.upgrades).map(([id, n]) => CS.upgradeById(id).name + (n > 1 ? ' x' + n : '')).join(', ');
-      open('Unapproved break', '<p>The game is paused. Your debt is not.</p><p class="mute">Upgrades: ' + (owned || 'none yet') + '</p><p class="mute">Synergies: ' + (CS.synergies.filter(y => g.player.synergies[y.id]).map(y => y.name).join(', ') || 'none yet') + '</p>' +
+      open('Unapproved break', '<p>The game is paused. Your debt is not.</p><p class="mute">Upgrades: ' + (owned || 'none yet') + '</p><p class="mute">Synergies: ' + (CS.synergies.filter(y => g.player.synergies[y.id]).concat(CS.gearActive(g.player)).map(y => y.name).join(', ') || 'none yet') + '</p>' +
         btn('resume', 'Resume', 'primary big') + btn('build', 'Inspect build') + '<div class="row">' + btn('start', 'Restart') + btn('settings', 'Settings') + btn('menu', 'Quit', 'danger') + '</div>');
       focusMain();
     },
@@ -104,13 +105,15 @@
       const list = x => '<p class="mute">' + (x.join('<br>') || 'None yet') + '</p>';
       const weapons = p.weapons.map(w => { const d = CS.combat.WEAPONS[w.id], e = d.evo;
         return d.name + ': ' + d.desc + (e ? '<br>Evolves into ' + CS.combat.WEAPONS[e.to].name + ' with ' + Object.entries(e.need).map(([k, n]) => CS.upgradeById(k).name + ' ' + (p.upgrades[k] || 0) + '/' + n).join(', ') : ''); });
-      const known = CS.synergies.filter(y => CS.storage.data.stats.synergies[y.id]).map(y => y.name);
+      const known = CS.synergies.filter(y => CS.storage.data.stats.synergies[y.id]).concat(CS.gearKnown()).map(y => y.name);
       const dmg = Object.entries(g.run.damageBy).sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => [x[0], Math.round(x[1])]);
       open('Build file', '<p><b>' + p.char.name + '</b><br>' + p.char.passive + '</p><p><b>' + a.name + '</b><br>' + a.tip + '</p>' +
         '<h3>Contracts and modifiers</h3>' + list(Object.values(g.ev.mods).map(m => m.label + (m.n > 1 ? ' x' + m.n : '') + (m.t === Infinity ? '' : ' (' + Math.ceil(m.t) + 's)'))) +
         '<h3>Weapon</h3>' + list(weapons) + '<h3>Upgrades</h3>' + list(Object.entries(p.upgrades).map(([id, n]) => CS.upgradeById(id).name + ' x' + n)) +
         '<h3>Active synergies</h3>' + list(CS.synergies.filter(y => p.synergies[y.id]).map(y => y.name + ': ' + y.desc)) +
-        '<h3>Discovered, ' + known.length + ' of ' + CS.synergies.length + '</h3>' + list(known) +
+        '<h3>Gear synergies</h3>' + list(CS.gearActive(p).map(y => y.name + ' (' + y.cat + '): ' + y.desc)) +
+        '<h3>One piece away</h3>' + list(CS.gearNear(p)) +
+        '<h3>Discovered, ' + known.length + ' of ' + (CS.synergies.length + CS.gearSynergies.length) + '</h3>' + list(known) +
         '<h3>Combat</h3>' + table([['Max HP', Math.round(s.maxHp)], ['Damage', pc(s.damage)], ['Attack speed', pc(s.atkSpeed)], ['Critical chance', pc(Math.min(1, s.crit))], ['Critical multiplier', 'x' + s.critMult.toFixed(2)],
           ['Area', pc(s.area)], ['Armor', pc(s.armor)], ['Dodge', pc(s.dodge)], ['Move speed', Math.round(s.speed)], ['Dash recharge', s.dashCd.toFixed(2) + 's']]) +
         (dmg.length ? '<h3>Damage by source</h3>' + table(dmg) : '') + btn('back', 'Back', 'primary'));

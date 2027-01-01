@@ -91,7 +91,10 @@
     else if (act === 'records') CS.ui.records();
     else if (act === 'settings') CS.ui.settings();
     else if (act === 'back') { if (paused) CS.ui.pause(main.game); else { main.game = null; CS.ui.menu(); } }
-    else if (act === 'set') {
+    else if (act === 'vol') {
+      const o = CS.storage.data.settings, L = [0, 0.2, 0.35, 0.6, 1];
+      o[arg] = L[(L.findIndex(v => v >= o[arg] - 0.01) + 1) % L.length]; CS.storage.save(); CS.ui.settings();
+    } else if (act === 'set') {
       const o = CS.storage.data.settings;
       o[arg] = !o[arg]; CS.storage.save(); applySettings(); CS.ui.settings();
     }

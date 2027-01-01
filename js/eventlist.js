@@ -38,7 +38,7 @@
     who: 'Management', desc: ['Management believes morale is low. Management has therefore introduced additional enemies.',
       'Today we build trust. You will fall backwards. Nobody has agreed to catch you.'],
     notice: 'Participation is voluntary in the sense that the doors are locked.',
-    terms: () => ({ effect: 'Enemies 30% faster, hit 15% harder and arrive 25% more often.', reward: 'Survive: upgrade memo, $15 and a collectible.' }),
+    terms: () => ({ effect: 'Enemies 30% faster, hit 15% harder and arrive 25% more often.', reward: 'Survive: $25 bonus, $15 and a collectible.' }),
     start: g => temp(g, 'Trust falls: enemies faster, stronger', { enemySpeed: 1.3, hurt: 1.15, spawn: 1.25 }),
     objective: (g, a) => 'Survive the exercise',
     reward: g => out('Employee of the Month: Nobody Else Survived', 'The plaque has a photo of someone else.', give.memo(g), give.coins(g, 15), give.hat(g, 'hat_party'))
@@ -51,7 +51,7 @@
     notice: 'The target is benchmarked against your own average, which is the cruellest available method.',
     setup: (g, a) => { a.data.target = Math.max(10, Math.round(g.run.kills / Math.max(1, g.time) * 30)); },
     terms: (g, a) => ({ effect: 'Eliminate ' + a.data.target + ' staff in 30s. Extra staff are provided.',
-      reward: '125%: upgrade memo and $15. 100%: XP and $12. 60%: $6. Below 60%: -10% damage for 20s.' }),
+      reward: '125%: $25 bonus and $15. 100%: XP and $12. 60%: $6. Below 60%: -10% damage for 20s.' }),
     start: g => temp(g, 'Under review', { spawn: 1.3 }),
     objective: (g, a) => 'KPI ' + (g.run.kills - a.kills0) + ' / ' + a.data.target,
     timeout: (g, a) => (g.run.kills - a.kills0) >= a.data.target * 0.6 ? 'win' : 'fail',
@@ -269,7 +269,7 @@
     who: 'Security', desc: ['A threat has been detected inside the building. It is you.',
       'Nobody in or out. The staff have badges. You do not.'],
     notice: 'Lasers are calibrated to stop employees and permit managers.',
-    terms: () => ({ effect: 'Laser walls box you in for 20s. Staff walk straight through.', reward: 'Survive: upgrade memo and $10.' }),
+    terms: () => ({ effect: 'Laser walls box you in for 20s. Staff walk straight through.', reward: 'Survive: $25 bonus and $10.' }),
     start(g, a) {
       const p = g.player, w = 320, h = 270;
       a.data.box = { x: clamp(p.x - w / 2, 14, g.W - 14 - w), y: clamp(p.y - h / 2, 22, g.H - 14 - h), w, h };
@@ -391,7 +391,7 @@
       '"We love what you have built. We are going to hit it."'],
     notice: 'HIGH RISK. Five elite enemies. Losing is expensive.',
     choices: () => [
-      { label: 'Fight the takeover', gain: 'Defeat all 5: two upgrade memos, $50 and a collectible.', cost: '45s limit. Fail: they leave with 50% of your Hush Money.',
+      { label: 'Fight the takeover', gain: 'Defeat all 5: a $50 bonus, $50 and a collectible.', cost: '45s limit. Fail: they leave with 50% of your Hush Money.',
         run(g, a) {
           E.challenge(g, a, {
             duration: 45, hold: true,
@@ -450,7 +450,7 @@
       '"I have five minutes. I intend to use one of them on you."'],
     notice: 'HIGH RISK. A special executive with ranged memos and reinforcements.',
     choices: () => [
-      { label: 'Take the meeting', gain: 'Defeat him: upgrade memo, +8% armor this run, $30 and a collectible.', cost: '45s limit. Fail: lose 40% of your Hush Money.',
+      { label: 'Take the meeting', gain: 'Defeat him: $25 bonus, +8% armor this run, $30 and a collectible.', cost: '45s limit. Fail: lose 40% of your Hush Money.',
         run(g, a) {
           E.challenge(g, a, {
             duration: 45, hold: true,

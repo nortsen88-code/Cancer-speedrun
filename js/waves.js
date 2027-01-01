@@ -127,13 +127,14 @@
   const key = (a, t, cls, off) => '<button class="key ' + (cls || '') + '" data-shop="' + a + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
   function draw(g) {
     const p = g.player;
+    CS.gearSync(g);
     if (!g.stock[g.sel]) g.sel = Math.max(0, g.stock.findIndex(Boolean));
     const i = g.sel, o = g.stock[i], short = o ? price(g, o) - wallet(g) : 0;
     const slots = [0, 1, 2, 3].map(n => {
       const q = g.stock[n], code = '<span class="code">A' + (n + 1) + (g.locked[n] ? ' 🔒' : '') + '</span>';
       if (!q) return '<div class="slot">' + code + '<small><br><br>SOLD OUT</small></div>';
       const no = wallet(g) < price(g, q);
-      return '<button class="slot' + (n === i ? ' on' : '') + '" data-shop="sel:' + n + '">' + code + art(q) + '<b>' + q.name + '</b><span style="color:' + (RC[q.rarity] || '#d9d6ea') + '">● ' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small><span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? ' · NO FUNDS' : '') + '</span></button>';
+      return '<button class="slot' + (n === i ? ' on' : '') + '" data-shop="sel:' + n + '">' + code + art(q) + '<b>' + q.name + '</b><span style="color:' + (RC[q.rarity] || '#d9d6ea') + '">● ' + (q.rarity || q.kind) + '</span><small>' + q.desc + '</small>' + (CS.gearCompletes(p, q) ? '<small style="color:#ffd84a">Completes ' + CS.gearCompletes(p, q).name + '</small>' : '') + '<span class="tag' + (no ? ' no' : '') + '">$' + price(g, q) + (no ? ' · NO FUNDS' : '') + '</span></button>';
     }).join('');
     box.innerHTML = '<div class="vm"><h2>LUNG INC. VEND-O-MAT</h2><div class="glass">' + slots + '</div><div class="panel"><div class="lcd' + (short > 0 ? ' bad' : '') + '">HUSH MONEY $' + wallet(g) + '<br>' +
       (o ? 'A' + (i + 1) + ' ' + o.name + ' · $' + price(g, o) + (short > 0 ? '<br>INSUFFICIENT FUNDS: need $' + short : '') : 'MACHINE EMPTY') + (o && blocked(g, o) ? '<br>' + blocked(g, o) : '') + (g.wave ? '' : '<br>Pick one to start.') + '</div><div class="keys">' +
@@ -145,6 +146,7 @@
       (p.items || []).map((q, n) => '<p>' + CS.art[q.id] + q.name + key('si:' + n, 'Sell $' + Math.floor(q.price / 2)) + '</p>').join('') +
       (p.boons || []).map(id => '<p style="color:var(--vio)">' + CS.bossRewards[id][1] + '<span>' + CS.bossRewards[id][2] + '</span></p>').join('') +
       Object.keys(p.upgrades).map(id => '<p>' + CS.upgradeById(id).name + '<span>×' + p.upgrades[id] + '</span></p>').join('') +
+      CS.gearActive(p).map(y => '<p style="color:#ffd84a">' + y.name + '<span>' + y.desc + '</span></p>').join('') +
       (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>';
     box.style.display = 'block';
   }
