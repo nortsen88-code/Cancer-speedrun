@@ -4,49 +4,51 @@
 #desk,#glass{display:none;position:fixed;pointer-events:none}
 body:has(#hud[hidden]) #overlay.open~#desk{display:block;z-index:1;top:0;left:0;image-rendering:pixelated}
 body:has(#hud[hidden]) #overlay.open,body:has(#hud[hidden]) #overlay.open~#glass,#bootlog{top:var(--sy);left:var(--sx);width:var(--sw);height:var(--sh);right:auto;bottom:auto}
-body:has(#hud[hidden]) #overlay.open{--bg:#0b0812;--panel:#1a1628;--raise:#2a2638;--text:#d9d6ea;--mute:#8a86a0;--tox:#7dff5a;--vio:#d9d6ea;--red:#c9a46a;--f:calc(var(--p)*6);padding:calc(var(--p)*2);background:#14111f;font-family:CSPixel,monospace;color:var(--text)}
-body:has(#hud[hidden]) #overlay.open~#glass{display:block;z-index:3;background:repeating-linear-gradient(#0000 0 calc(var(--p) - 1px),#0003 0 var(--p))}
-body:has(#hud[hidden]) #crt[hidden]~#glass{display:none}
+body:has(#hud[hidden]) #overlay.open{--bg:#0b0812;--panel:#211a2e;--raise:#2f2640;--text:#f4f1ff;--mute:#9d99b8;--tox:#7dff5a;--vio:#c9a46a;--red:#ffd84a;--f:calc(var(--p)*6);padding:var(--p);scrollbar-width:none;background:radial-gradient(ellipse at 50% 30%,#241c33,#120e1c 80%);font-family:CSPixel,monospace;color:var(--text)}
+body:has(#hud[hidden]) #overlay.open::-webkit-scrollbar{display:none}
+body:has(#hud[hidden]) #overlay.open~#glass{display:block;z-index:3;background:repeating-linear-gradient(#0000 0 calc(var(--p) - 1px),#0003 0 var(--p));box-shadow:inset 0 0 calc(var(--p)*8) #000a}
+body:has(#hud[hidden]) #crt[hidden]~#glass{background:none}
 body:has(#hud[hidden]) #overlay.open~#crt{display:none}
 body:has(#hud[hidden]) #overlay.open button{font-family:inherit}
-body:has(#hud[hidden]) #overlay.open .tm{width:100%;max-width:calc(var(--p)*110);min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-evenly;flex:none;text-align:center}
+body:has(#hud[hidden]) #overlay.open .tm{width:100%;max-width:calc(var(--p)*136);height:100%;min-height:0;margin:0 auto;flex:none;display:flex;flex-direction:column;justify-content:space-evenly;text-align:center}
 body:has(#hud[hidden]) #overlay.open :is(.brand,.haz,.warn){display:none}
-body:has(#hud[hidden]) #overlay.open h1{margin:0}
-body:has(#hud[hidden]) #overlay.open h1 img{margin:0 auto;width:calc(var(--cols)*var(--p)*var(--logo));max-width:100%;image-rendering:pixelated;filter:none;animation:none}
+body:has(#hud[hidden]) #overlay.open h1{margin:0;filter:drop-shadow(0 var(--p) 0 #4c2470)}
+body:has(#hud[hidden]) #overlay.open h1 img{margin:0 auto;width:calc(var(--cols)*var(--p)*var(--logo));image-rendering:pixelated;filter:none;animation:none}
 body:has(#hud[hidden]) #overlay.open h1 img+img{margin-top:var(--p)}
-body:has(#hud[hidden]) #overlay.open .tm>*{animation:wipe .24s steps(4)}
+body:has(#hud[hidden]) #overlay.open .tm>:not(.memo){animation:wipe .24s steps(4)}
 @keyframes wipe{from{clip-path:inset(0 0 100% 0)}}
-body:has(#hud[hidden]) #overlay.open .tm nav{display:grid;gap:0}
-body:has(#hud[hidden]) #overlay.open .tm nav button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--p);width:100%;min-height:44px;padding:var(--p);font-size:var(--f);line-height:1;color:var(--text);background:none;box-shadow:none;border-radius:0}
+body:has(#hud[hidden]) #overlay.open .tm nav{display:grid}
+body:has(#hud[hidden]) #overlay.open .tm nav button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--p);width:100%;min-height:44px;padding:0;font-size:var(--f);line-height:1;color:var(--text);background:none;box-shadow:none;border-radius:0}
 body:has(#hud[hidden]) #overlay.open .tm nav span{flex:none;font-size:var(--f)}
-body:has(#hud[hidden]) #overlay.open .tm nav i{position:absolute;left:var(--p);top:50%;translate:0 -50%;width:auto;height:auto;background:none;font-style:normal;visibility:hidden}
-body:has(#hud[hidden]) #overlay.open .tm nav i:before{content:'>'}
+body:has(#hud[hidden]) #overlay.open .tm nav i{display:none}
 body:has(#hud[hidden]) #overlay.open .tm nav small{display:none;font-size:var(--f);color:var(--mute)}
-body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars]{flex-direction:row;gap:calc(var(--p)*5)}
-body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars] small{display:inline}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:56px;color:var(--tox);box-shadow:inset 0 0 0 var(--p) var(--tox)}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main:first-child{color:var(--bg);background:var(--tox);box-shadow:none}
+body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars]{flex-direction:row;gap:calc(var(--p)*4)}
+body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars] small{display:inline;color:var(--vio)}
+body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:48px;color:var(--tox);box-shadow:inset 0 0 0 var(--p) #2a7a36}
+body:has(#hud[hidden]) #overlay.open .tm nav button.main:first-child{color:var(--bg);background:var(--tox);box-shadow:inset 0 calc(var(--p)*-2) 0 #2a7a36}
 body:has(#hud[hidden]) #overlay.open .tm nav button.main small{display:block;color:inherit}
 body:has(#hud[hidden]) #overlay.open .tm nav button.main+.main{margin-top:var(--p)}
-body:has(#hud[hidden]) #overlay.open .tm nav button:not(.main):is(:hover,:focus-visible){color:var(--tox);outline:0}
-body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible) i{visibility:visible}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main:is(:hover,:focus-visible){outline:var(--p) solid var(--text);outline-offset:0}
-body:has(#hud[hidden]) #overlay.open .tm nav button:active{translate:0 var(--p)}
-body:has(#hud[hidden]) #overlay.open .tm dl{display:flex;justify-content:center;gap:calc(var(--p)*6);margin:0;line-height:1.2;color:var(--mute)}
-body:has(#hud[hidden]) #overlay.open .tm dl div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--p);padding:0;border:0;background:none}
-body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:8ch;font-size:var(--f);color:var(--mute)}body:has(#hud[hidden]) #overlay.open .tm dl dd{font-size:var(--f);color:var(--text)}
-body:has(#hud[hidden]) #overlay.open .memo{min-height:2.4em;margin:0;padding:0;border:0;background:none;font-size:var(--f);line-height:1.2;text-transform:none;text-align:center;color:var(--mute)}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible){outline:0;background:#f4f1ff;color:var(--bg);box-shadow:inset 0 calc(var(--p)*-2) 0 #c9a46a}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible) small{color:var(--bg)}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::before,body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::after{content:'>';position:absolute;left:calc(var(--p)*3);animation:nudge .5s steps(2) infinite}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::after{content:'<';left:auto;right:calc(var(--p)*3);animation-direction:reverse}
+@keyframes nudge{50%{translate:var(--p) 0}}
+body:has(#hud[hidden]) #overlay.open .tm nav button:active{translate:0 var(--p);filter:brightness(1.4)}
+body:has(#hud[hidden]) #overlay.open .tm dl{display:flex;justify-content:center;gap:calc(var(--p)*6);margin:0;padding-top:var(--p);border-top:var(--p) dashed #4c2470;line-height:1.2}
+body:has(#hud[hidden]) #overlay.open .tm dl div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0;border:0;background:none}
+body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:8ch;font-size:var(--f);color:var(--vio)}body:has(#hud[hidden]) #overlay.open .tm dl dd{font-size:var(--f);color:var(--text)}
+body:has(#hud[hidden]) #overlay.open .tm .memo{position:fixed;left:var(--nx);top:var(--ny);width:var(--nw);min-height:0;margin:0;padding:calc(var(--p)*2);border:var(--p) solid var(--bg);background:#ded0b0;color:var(--bg);font:var(--f)/1.2 CSPixel,monospace;text-align:left;text-transform:none}
 body:has(#hud[hidden]) #overlay.open :is(h2,.dep header,.win button,.dep>button,.roster nav button){font-family:CSPixel,monospace}
 body:has(#hud[hidden]) #overlay.open :is(.emp,.site) :is(small,span,em){font-size:12px;line-height:1.7}
-body:has(#hud[hidden]) #overlay.open .win{background:var(--panel);box-shadow:0 0 0 var(--p) #4a4660}
-body:has(#hud[hidden]) #overlay.open~button:not(#bootlog){left:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;top:var(--by);right:var(--br);height:calc(var(--p)*11);padding:0 calc(var(--p)*2);font:calc(var(--p)*6)/1 CSPixel,monospace!important;color:#0b0812;background:#d9d6ea;border:var(--p) solid #0b0812;border-radius:0}
+body:has(#hud[hidden]) #overlay.open .win{background:var(--panel);box-shadow:0 0 0 var(--p) #4c2470}
+body:has(#hud[hidden]) #overlay.open~button:not(#bootlog){left:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;top:var(--by);right:var(--br);height:calc(var(--p)*10);padding:0 var(--p);font:calc(var(--p)*6)/1 CSPixel,monospace!important;color:#0b0812;background:#ded0b0;border:var(--p) solid #0b0812;border-radius:0;box-shadow:0 var(--p) 0 #5c4c44}
+@media(min-width:700px){body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:none}}
+@media(max-height:700px){body:has(#hud[hidden]) #overlay.open h1 img+img{margin-top:0}body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:44px}}
 #bootlog{position:fixed;z-index:2;display:flex;flex-direction:column;gap:calc(var(--p)*3);overflow:hidden;padding:calc(var(--p)*4);border:0;border-radius:0;background:#0b0812;color:#7dff5a;text-align:left;font:calc(var(--p)*6)/1.2 CSPixel,monospace}
 #bootlog span{display:flex;justify-content:space-between;animation:line .01s both}#bootlog em{font-style:normal;color:#d9d6ea}#bootlog small{margin-top:auto;font-size:inherit;color:#8a86a0}
 @keyframes line{from{opacity:0}}
-@media(max-height:700px){body:has(#hud[hidden]) #overlay.open{padding:var(--p)}body:has(#hud[hidden]) #overlay.open h1 img+img{margin-top:0}}
-@media(prefers-reduced-motion:reduce){body:has(#hud[hidden]) #overlay.open .tm>*,#bootlog span{animation:none!important}}
-body:has(#hud[hidden]) #overlay.open .tm{gap:var(--p)}
-@media(min-width:700px){body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:none}}
-@media(max-height:700px){body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:46px}body:has(#hud[hidden]) #overlay.open .tm:has(.main+.main) .memo{display:none}}
-@media(min-width:700px){body:has(#hud[hidden]) #overlay.open .tm{max-width:calc(var(--p)*136)}}
-@media(min-width:700px) and (min-height:701px){body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:calc(var(--p)*16)}}
+@media(prefers-reduced-motion:reduce){body:has(#hud[hidden]) #overlay.open .tm>*,body:has(#hud[hidden]) #overlay.open .tm nav button::before,body:has(#hud[hidden]) #overlay.open .tm nav button::after,#bootlog span{animation:none!important}}
+body:has(#hud[hidden]) #overlay.open .tm .memo{padding:var(--p);line-height:1.1}
+body:has(#hud[hidden]) #overlay.open .tm .memo::after{content:'';position:absolute;bottom:calc(var(--p)*-3);right:calc(var(--p)*5);width:calc(var(--p)*3);height:calc(var(--p)*3);background:#ded0b0}
+@media(max-aspect-ratio:11/10){body:has(#hud[hidden]) #overlay.open .tm .memo::after{right:auto;bottom:auto;left:calc(var(--p)*-3);top:calc(var(--p)*5)}}
+@media(max-height:700px){body:has(#hud[hidden]) #overlay.open .tm:has(.main+.main) dl{display:none}}
