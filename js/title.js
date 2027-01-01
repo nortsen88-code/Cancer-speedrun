@@ -9,7 +9,7 @@
     orig.call(this);
     const o = document.getElementById('overlay'), logo = o.querySelector('h1').innerHTML, d = CS.storage.data, s = d.stats;
     const c = CS.characterById(d.last.char), open = CS.characters.filter(x => CS.isUnlocked(x)).length;
-    const b = (act, label, tag, cls) => '<button data-act="' + act + '" class="' + (cls || '') + '"><i>' + CS.art[{ continue: 'overtime', worlds: 'stapler', chars: 'idcard', drawer: 'case', records: 'handbook', settings: 'keycard' }[act]] + '</i><span>' + label + '</span><small>' + tag + '</small></button>';
+    const b = (act, label, tag, cls) => '<button data-act="' + act + '" class="' + (cls || '') + '"><i></i><span>' + label + '</span><small>' + tag + '</small></button>';
     o.innerHTML = '<main class="tm"><div class="brand"><b>LUNG INC.</b><span>LUNG.OS · RECRUITMENT TERMINAL</span></div><div class="haz"></div>' +
       '<h1 aria-label="Cancer Speedrun">' + logo + '</h1><p class="warn">⚠ HAZARDOUS WORKPLACE · 20-WAVE CONTRACT</p>' +
       '<nav>' + (CS.main.held ? b('continue', 'CONTINUE', 'WAVE ' + CS.main.held.wave, 'main') : '') +
