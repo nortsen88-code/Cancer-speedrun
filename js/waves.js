@@ -114,6 +114,26 @@
   box.id = 'shop';
   document.body.appendChild(box);
   const hide = () => { box.style.display = 'none'; };
+  /* phones: scale the whole cabinet uniformly so it fits the visible screen; zoom also shrinks its layout box */
+  function fitPhone() {
+    const vm = box.querySelector && box.querySelector('.vm');
+    if (!vm || !window.matchMedia) return;
+    const st = vm.style;
+    st.zoom = st.width = st.margin = '';
+    if (!matchMedia('(max-width:600px)').matches || box.style.display === 'none') return;
+    const w = vm.offsetWidth, h = vm.offsetHeight + 4; /* 4px hard drop shadow */
+    const css = getComputedStyle(box), note = box.querySelector('.nextshift');
+    /* the padding includes the safe-area insets; the bottom one is read from a probe in shop.css */
+    const top = parseFloat(css.paddingTop), safe = parseFloat(css.scrollPaddingBottom) || 0;
+    const free = box.clientHeight - top - safe - (note ? note.offsetHeight + 10 : 0) - 2;
+    const z = Math.min(1, free / h);
+    st.width = w + 'px';
+    st.zoom = z;
+    st.margin = Math.max(0, (free / z - h) / 2) + 'px auto 4px';
+  }
+  if (window.MutationObserver) new MutationObserver(fitPhone).observe(box, { childList: true });
+  if (window.addEventListener) window.addEventListener('resize', fitPhone);
+  if (document.fonts) document.fonts.ready.then(fitPhone);
   const RC = { common: '#b9b5cf', uncommon: '#7dff5a', rare: '#4aa8ff', epic: '#c677ff', legendary: '#ffc53d' };
   const GUN = { stapler: 'M4 20h34l6 8H10zM8 32h36v7H8z', mop: 'M30 3l5 3-14 26-5-3zM10 29l18 9-6 9-18-9z', invoice: 'M12 4h24l6 8v32H12zM17 17h19v3H17zM17 26h19v3H17zM17 35h11v3H17z', binders: 'M6 8h11v34H6zM19 8h11v34H19zM33 10l10-2 4 33-10 2z' };
   function art(o) {
@@ -167,6 +187,7 @@
       CS.gearActive(p).map(y => '<p style="color:#ffd84a">' + y.name + '<span>' + y.desc + '</span></p>').join('') +
       (g.wave ? key('next', 'START WAVE ' + (g.wave + 1), 'buy next') : '') + '</div>' + spec(g);
     box.style.display = 'block';
+    fitPhone();
   }
   function dispense(n) {
     const from = box.querySelector && box.querySelector('[data-shop="sel:' + n + '"] svg');
