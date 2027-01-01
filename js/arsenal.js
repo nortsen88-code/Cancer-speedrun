@@ -39,9 +39,9 @@
           return false;
         });
       },
-      fire(g) {
+      fire(g, own) {
         const p = g.player, e = C.nearest(g, p.x, p.y, 220);
-        const w = p.weapons.find(x => x.id === 'launcher');
+        const w = own || p.weapons.find(x => x.id === 'launcher');
         if (!e) return false;
         for (let i = 0; i <= p.stats.projectiles; i++) (w.cups = w.cups || []).push({ sx: p.x, sy: p.y, x: e.x + i * 28, y: e.y, t: 0 });
         snd('swing'); return true;

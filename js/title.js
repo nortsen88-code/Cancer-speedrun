@@ -21,4 +21,22 @@
     const first = o.querySelector('nav button'); if (first && !CS.touch.active) first.focus({ preventScroll: true });
   };
   setInterval(() => { const m = document.querySelector('.memo'); if (m) m.textContent = MSG[n = (n + 1) % MSG.length]; }, 6000);
+
+  /* Boot log before a deployment. Holds the click, then replays it so main.js starts the run as before. */
+  const BOOT = ['LUNG.OS BIOS ... OK', 'Checking employee pulse ... optional', 'Loading overtime (unpaid) ... OK', 'Waiving your rights ... done', 'Clocking you in.'];
+  let boot = null, pass = false;
+  document.addEventListener('click', e => {
+    if (pass) return;
+    if (boot) { e.stopPropagation(); if (boot.el.contains(e.target)) boot.go(); return; }
+    const t = e.target.closest('[data-act^="deploy:"]');
+    if (!t || t.disabled) return;
+    e.stopPropagation();
+    const el = document.createElement('button');
+    el.id = 'bootlog';
+    el.innerHTML = BOOT.map((m, i) => '<span style="animation-delay:' + i * 0.3 + 's">&gt; ' + m + '</span>').join('') + '<small>Tap to skip</small>';
+    const go = () => { clearTimeout(timer); el.remove(); boot = null; pass = true; t.click(); pass = false; };
+    const timer = setTimeout(go, 1900);
+    boot = { el, go };
+    document.body.appendChild(el); el.focus();
+  }, true);
 })(window.CS);

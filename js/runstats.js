@@ -37,6 +37,7 @@
     for (const k of g.run.bossKinds) encounters.push('Boss down: ' + CS.bosses.DEFS[k].name);
     if (l.met.nightaudit) encounters.push('The Night Auditor: ' + l.met.nightaudit);
     if (l.met.goldintern) encounters.push('Golden Intern: ' + (l.met.goldintern === 'beaten' ? 'caught' : 'got away'));
+    encounters.push(...(g.run.shifts || []));
     for (const id in l.events) { const d = CS.events.byId(id); if (d) encounters.push(d.name); }
     const achievements = got().filter(a => !l.ach.includes(a)).concat(hires().filter(h => !l.hires.includes(h)).map(h => 'Hired: ' + (CS.characterById(h) || { name: h }).name));
     const item = (p.items || []).find(i => ADJ[i.id]);

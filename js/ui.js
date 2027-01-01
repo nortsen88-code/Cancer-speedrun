@@ -104,7 +104,7 @@
       const p = g.player, s = p.stats, a = CS.archetype(p), pc = v => Math.round(v * 100) + '%';
       const list = x => '<p class="mute">' + (x.join('<br>') || 'None yet') + '</p>';
       const weapons = p.weapons.map(w => { const d = CS.combat.WEAPONS[w.id], e = d.evo;
-        return d.name + ': ' + d.desc + (e ? '<br>Evolves into ' + CS.combat.WEAPONS[e.to].name + ' with ' + Object.entries(e.need).map(([k, n]) => CS.upgradeById(k).name + ' ' + (p.upgrades[k] || 0) + '/' + n).join(', ') : ''); });
+        return d.name + ': ' + d.desc + (e ? '<br>Evolves into ' + CS.combat.WEAPONS[e.to].name + ' with ' + (e.item ? 'level ' + (w.lv || 1) + '/4 and ' + CS.ITEMS.find(i => i.id === e.item).name : Object.entries(e.need).map(([k, n]) => CS.upgradeById(k).name + ' ' + (p.upgrades[k] || 0) + '/' + n).join(', ')) : ''); });
       const known = CS.synergies.filter(y => CS.storage.data.stats.synergies[y.id]).concat(CS.gearKnown()).map(y => y.name);
       const dmg = Object.entries(g.run.damageBy).sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => [x[0], Math.round(x[1])]);
       open('Build file', '<p><b>' + p.char.name + '</b><br>' + p.char.passive + '</p><p><b>' + a.name + '</b><br>' + a.tip + '</p>' +

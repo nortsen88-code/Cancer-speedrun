@@ -90,7 +90,7 @@
   /* One rule for both the button and the purchase, whatever the rarity. */
   function blocked(g, o) {
     const p = g.player;
-    if (o.kind === 'weapon') { const w = p.weapons.find(x => x.id === o.id); return w ? ((w.lv || 1) >= 4 ? 'MAX LEVEL' : '') : (p.weapons.length >= MAX ? 'SLOTS FULL: sell a weapon' : ''); }
+    if (o.kind === 'weapon') { const w = p.weapons.find(x => CS.family(x.id) === o.id); return w ? ((w.lv || 1) >= 4 ? 'MAX LEVEL' : '') : (p.weapons.length >= MAX ? 'SLOTS FULL: sell a weapon' : ''); }
     return o.kind === 'up' && (p.upgrades[o.id] || 0) >= CS.upgradeById(o.id).max ? 'MAX STACKS' : '';
   }
   function buy(g, i) {
@@ -98,7 +98,7 @@
     if (!o || wallet(g) < price(g, o) || blocked(g, o)) return;
     const cost = price(g, o);
     if (o.kind === 'weapon') {
-      const w = p.weapons.find(x => x.id === o.id);
+      const w = p.weapons.find(x => CS.family(x.id) === o.id);
       if (w) { if ((w.lv || 1) >= 4) return; w.lv = (w.lv || 1) + 1; }
       else if (p.weapons.length < MAX) p.weapons.push({ id: o.id, t: 0.2, a: 0, lv: 1 });
       else return;
