@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#08090a">
 <title>Cancer Speedrun</title>
+<link rel="preload" as="image" href="assets/skrull-studios.png">
+<link rel="stylesheet" href="css/loader.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/shop.css">
 <link rel="stylesheet" href="css/title.css">
@@ -12,6 +14,13 @@
 <link rel="stylesheet" href="css/roster.css">
 </head>
 <body>
+<div id="loader">
+  <div class="stack">
+    <img src="assets/skrull-studios.png" alt="Skrull Studios" width="1536" height="1024">
+    <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p role="status">INITIALIZING...</p>
+  </div>
+</div>
 <canvas id="game" aria-label="Game arena"></canvas>
 <div id="hud" hidden>
   <div class="xp"><i id="xpFill"></i></div>
@@ -30,43 +39,44 @@
 <div id="mods" hidden></div>
 <div id="overlay"></div>
 <div id="crt"></div>
-<script src="js/storage.js"></script>
-<script src="js/sprites.js"></script>
-<script src="js/player.js"></script>
-<script src="js/assets.js"></script>
-<script src="js/upgrades.js"></script>
-<script src="js/enemies.js"></script>
-<script src="js/combat.js"></script>
-<script src="js/builds.js"></script>
-<script src="js/evolve.js"></script>
-<script src="js/bosses.js"></script>
-<script src="js/events.js"></script>
-<script src="js/eventlist.js"></script>
-<script src="js/worlds.js"></script>
-<script src="js/game.js"></script>
-<script src="js/waves.js"></script>
-<script src="js/arsenal.js"></script>
-<script src="js/arsenal2.js"></script>
-<script src="js/rewards.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/eventui.js"></script>
-<script src="js/title.js"></script>
-<script src="js/campaign.js"></script>
-<script src="js/roster.js"></script>
-<script src="js/touch.js"></script>
-<script src="js/items.js"></script>
-<script src="js/synergies.js"></script>
-<script src="js/juice.js"></script>
-<script src="js/personality.js"></script>
-<script src="js/events2.js"></script>
-<script src="js/atmosphere.js"></script>
-<script src="js/rare.js"></script>
-<script src="js/evolutions.js"></script>
-<script src="js/evolutions2.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/runstats.js"></script>
-<script src="js/wavemods.js"></script>
-<script src="js/desk.js"></script>
-<script src="js/main.js"></script>
+<script defer src="js/storage.js"></script>
+<script defer src="js/sprites.js"></script>
+<script defer src="js/player.js"></script>
+<script defer src="js/assets.js"></script>
+<script defer src="js/upgrades.js"></script>
+<script defer src="js/enemies.js"></script>
+<script defer src="js/combat.js"></script>
+<script defer src="js/builds.js"></script>
+<script defer src="js/evolve.js"></script>
+<script defer src="js/bosses.js"></script>
+<script defer src="js/events.js"></script>
+<script defer src="js/eventlist.js"></script>
+<script defer src="js/worlds.js"></script>
+<script defer src="js/game.js"></script>
+<script defer src="js/waves.js"></script>
+<script defer src="js/arsenal.js"></script>
+<script defer src="js/arsenal2.js"></script>
+<script defer src="js/rewards.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/eventui.js"></script>
+<script defer src="js/title.js"></script>
+<script defer src="js/campaign.js"></script>
+<script defer src="js/roster.js"></script>
+<script defer src="js/touch.js"></script>
+<script defer src="js/items.js"></script>
+<script defer src="js/synergies.js"></script>
+<script defer src="js/juice.js"></script>
+<script defer src="js/personality.js"></script>
+<script defer src="js/events2.js"></script>
+<script defer src="js/atmosphere.js"></script>
+<script defer src="js/rare.js"></script>
+<script defer src="js/evolutions.js"></script>
+<script defer src="js/evolutions2.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/runstats.js"></script>
+<script defer src="js/wavemods.js"></script>
+<script defer src="js/desk.js"></script>
+<script defer src="js/main.js"></script>
+<script src="js/loader.js"></script>
 </body>
 </html>
