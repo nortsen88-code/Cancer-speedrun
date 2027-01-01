@@ -1,54 +1,140 @@
 @font-face{font-family:CSPixel;src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMkNyQxsAAAEoAAAAYGNtYXADeQRSAAAB+AAAAJJnbHlmrVgiJwAAAvwAABL4aGVhZC76e8gAAACsAAAANmhoZWEDIgGSAAAA5AAAACRobXR4AZAAAAAAAYgAAABubG9jYZI/jVgAAAKMAAAAbm1heHAARAA2AAABCAAAACBuYW1lNUmNkQAAFfQAAABgcG9zdEYZBSsAABZUAAABYwABAAAAAQAAOexOqF8PPPUAAQJYAAAAAOddHUIAAAAA510dQgAAAAABLAH0AAAAAwACAAAAAAAAAAEAAAH0/5wAAAGQAAAAZAEsAAEAAAAAAAAAAAAAAAAAAAABAAEAAAA2ADQADQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwGQAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAPz8/PwAAACAAtwH0/5wAAAH0AGQAAAAAAAAAAAAAAAAAAAAgAAABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAMAAAAUAAMAAQAAABQABAB+AAAAFAAQAAMABAAhACkALwA5ADoAPwBaAHoAt///AAAAIAAkACsAMAA6AD4AQQBhALf//wAAAAAAAP/r//IAAP/A/6D/fgABABQAFgAgAAAAAAAkAAAAAAAAAAAALwAlACoAKwA0AC4AMQAyACcAMAAoACkALQAzACYAAAAAAAAAPAB2AKEA3AEVAUUBewG8AfACGAJUAn8CxAMAAzIDYgOYA9MD/gQpBGoEoQTmBR0FSQV9BcIF8gYhBksGgQa1BvQHHwdoB6cHxAfkCAQIGAgjCFgIhAiWCLgIygjKCNsI/QkeCT8JcAl8AAAACgAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAABM1MxUHNTMVMzUzFQU1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxVkZMhkZGT+1GRkZP7UZGRk/tRkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAABE1MxUxNTMVBzUzFTM1MxUFNTMVMTUzFQc1MxUzNTMVBTUzFTE1MxVkZMhkZGT+1GRkyGRkZP7UZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAEsAfQAAwAHAAsADwATABcAGwAAEzUzFTE1MxUFNTMVBzUzFQc1MxUVNTMVMTUzFWRkZP7UZGRkZGRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkAAoAAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAnAAARNTMVMTUzFQc1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUxNTMVZGTIZGRk/tRkZGT+1GRkZP7UZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAKAAAAAAEsAfQAAwAHAAsADwATABcAGwAfACMAJwAAETUzFTE1MxUxNTMVBTUzFQc1MxUxNTMVBzUzFQc1MxUxNTMVMTUzFWRkZP7UZGRkZMhkZGRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAIAAAAAAEsAfQAAwAHAAsADwATABcAGwAfAAARNTMVMTUzFTE1MxUFNTMVBzUzFTE1MxUHNTMVBzUzFWRkZP7UZGRkZMhkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAJAAAAAAEsAfQAAwAHAAsADwATABcAGwAfACMAABM1MxUxNTMVBTUzFQc1MxUzNTMVBTUzFTM1MxUHNTMVMTUzFWRkZP7UZGRkZGT+1GRkZMhkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAALAAAAAAEsAfQAAwAHAAsADwATABcAGwAfACMAJwArAAARNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUxNTMVBTUzFTM1MxUFNTMVMzUzFWRkZP7UZGRk/tRkZGT+1GRkZP7UZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACQAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjAAARNTMVMTUzFTE1MxUHNTMVBzUzFQc1MxUHNTMVMTUzFTE1MxVkZGTIZGRkZGTIZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAGAAAAAAEsAfQAAwAHAAsADwATABcAABM1MxUHNTMVBzUzFQU1MxUzNTMVBzUzFchkZGRkZP7UZGRkyGQBkGRkZGRkZGRkZGRkZGRkZGQAAAoAAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAnAAARNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUHNTMVMzUzFQU1MxUzNTMVZGRk/tRkZGT+1GRkyGRkZP7UZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAcAAAAAASwB9AADAAcACwAPABMAFwAbAAARNTMVBzUzFQc1MxUHNTMVBzUzFTE1MxUxNTMVZGRkZGRkZGRkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZAAADAAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAARNTMVMzUzFQU1MxUxNTMVMTUzFQU1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxVkZGT+1GRkZP7UZGRk/tRkZGT+1GRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACgAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAABE1MxUxNTMVBzUzFTM1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTM1MxVkZMhkZGT+1GRkZP7UZGRk/tRkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACAAAAAABLAH0AAMABwALAA8AEwAXABsAHwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFQc1MxVkZMhkZGT+1GRkZP7UZGRkyGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkAAgAAAAAASwB9AADAAcACwAPABMAFwAbAB8AABE1MxUxNTMVBzUzFTM1MxUFNTMVMTUzFQc1MxUHNTMVZGTIZGRk/tRkZMhkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkAAkAAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAAEzUzFQc1MxUzNTMVBTUzFTM1MxUFNTMVMTUzFQc1MxUxNTMVZGTIZGRk/tRkZGT+1GRkZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAoAAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAnAAARNTMVMTUzFQc1MxUzNTMVBTUzFTE1MxUHNTMVMzUzFQU1MxUzNTMVZGTIZGRk/tRkZMhkZGT+1GRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAAAAAAEsAfQAAwAHAAsADwATABcAGwAAEzUzFTE1MxUFNTMVFTUzFRU1MxUFNTMVMTUzFWRkZP7UZGRk/tRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkAAcAAAAAASwB9AADAAcACwAPABMAFwAbAAARNTMVMTUzFTE1MxUHNTMVBzUzFQc1MxUHNTMVZGRkyGRkZGRkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTM1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTM1MxUFNTMVMTUzFTE1MxVkZGT+1GRkZP7UZGRk/tRkZGT+1GRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAkAAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAAETUzFTM1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTM1MxUHNTMVZGRk/tRkZGT+1GRkZP7UZGRkyGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADAAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjACcAKwAvAAARNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUxNTMVBTUzFTE1MxUxNTMVBTUzFTM1MxVkZGT+1GRkZP7UZGRk/tRkZGT+1GRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACQAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjAAARNTMVMzUzFQU1MxUzNTMVBzUzFQc1MxUzNTMVBTUzFTM1MxVkZGT+1GRkZMhkyGRkZP7UZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAAAAAAEsAfQAAwAHAAsADwATABcAGwAAETUzFTM1MxUFNTMVMzUzFQc1MxUHNTMVBzUzFWRkZP7UZGRkyGRkZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGQACQAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjAAARNTMVMTUzFTE1MxUHNTMVBzUzFQc1MxUHNTMVMTUzFTE1MxVkZGRkZMhkyGRkZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAMAAAAAAEsAfQAAwAHAAsADwATABcAGwAfACMAJwArAC8AABE1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUxNTMVMTUzFWRkZP7UZGRk/tRkZGT+1GRkZP7UZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAIAAAAAAEsAfQAAwAHAAsADwATABcAGwAfAAATNTMVBzUzFTE1MxUHNTMVBzUzFQc1MxUxNTMVMTUzFWRkyGRkZGRkZMhkZGQBkGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAIAAAAAAEsAfQAAwAHAAsADwATABcAGwAfAAARNTMVMTUzFRU1MxUHNTMVBzUzFQc1MxUxNTMVMTUzFWRkZMhkyGRkZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZAAABwAAAAABLAH0AAMABwALAA8AEwAXABsAABE1MxUxNTMVFTUzFQc1MxUVNTMVBTUzFTE1MxVkZGTIZGT+1GRkAZBkZGRkZGRkZGRkZGRkZGRkZGQACQAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjAAARNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUxNTMVBzUzFQc1MxVkZGT+1GRkZP7UZGRkZGRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACQAAAAABLAH0AAMABwALAA8AEwAXABsAHwAjAAARNTMVMTUzFTE1MxUFNTMVBzUzFTE1MxUVNTMVBTUzFTE1MxVkZGT+1GRkZGRk/tRkZAGQZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAALAAAAAAEsAfQAAwAHAAsADwATABcAGwAfACMAJwArAAATNTMVMTUzFQU1MxUHNTMVMTUzFTE1MxUFNTMVMzUzFQU1MxUxNTMVMTUzFWRkZP7UZGRkZGT+1GRkZP7UZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAHAAAAAAEsAfQAAwAHAAsADwATABcAGwAAETUzFTE1MxUxNTMVBzUzFQc1MxUHNTMVBzUzFWRkZGRkyGRkZGRkAZBkZGRkZGRkZGRkZGRkZGRkZGQAAA0AAAAAASwB9AADAAcACwAPABMAFwAbAB8AIwAnACsALwAzAAARNTMVMTUzFTE1MxUFNTMVMzUzFQU1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTE1MxUxNTMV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)}
 #overlay.open .win{animation:boot .18s ease-out}
 @keyframes boot{from{opacity:0;transform:translateY(8px);clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+:root{--a:2px;--p:3px;--logo:8px}
 #desk,#glass{display:none;position:fixed;pointer-events:none}
 body:has(#hud[hidden]) #overlay.open~#desk{display:block;z-index:1;top:0;left:0;image-rendering:pixelated}
-body:has(#hud[hidden]) #overlay.open,body:has(#hud[hidden]) #overlay.open~#glass,#bootlog{top:var(--sy);left:var(--sx);width:var(--sw);height:var(--sh);right:auto;bottom:auto}
-body:has(#hud[hidden]) #overlay.open{--bg:#0b0812;--panel:#211a2e;--raise:#2f2640;--text:#f4f1ff;--mute:#9d99b8;--tox:#7dff5a;--vio:#c9a46a;--red:#ffd84a;--f:calc(var(--p)*6);padding:var(--p);scrollbar-width:none;background:radial-gradient(ellipse at 50% 30%,#241c33,#120e1c 80%);font-family:CSPixel,monospace;color:var(--text)}
-body:has(#hud[hidden]) #overlay.open::-webkit-scrollbar{display:none}
-body:has(#hud[hidden]) #overlay.open~#glass{display:block;z-index:3;background:repeating-linear-gradient(#0000 0 calc(var(--p) - 1px),#0003 0 var(--p));box-shadow:inset 0 0 calc(var(--p)*8) #000a}
-body:has(#hud[hidden]) #crt[hidden]~#glass{background:none}
+body:has(#hud[hidden]) #overlay.open~#glass{display:block;z-index:3;top:var(--gy);left:var(--gx);width:var(--gw);height:var(--gh)}
+body:has(#crt[hidden]) #glass{visibility:hidden}
 body:has(#hud[hidden]) #overlay.open~#crt{display:none}
+
+/* shared look for every menu screen */
+body:has(#hud[hidden]) #overlay.open{--bg:#0b0812;--panel:#211a2e;--raise:#2f2640;--text:#f4f1ff;--mute:#9d99b8;--tox:#7dff5a;--vio:#c9a46a;--red:#ffd84a;scrollbar-width:none;font-family:CSPixel,monospace;color:var(--text)}
+body:has(#hud[hidden]) #overlay.open::-webkit-scrollbar{display:none}
 body:has(#hud[hidden]) #overlay.open button{font-family:inherit}
-body:has(#hud[hidden]) #overlay.open .tm{width:100%;max-width:calc(var(--p)*136);height:100%;min-height:0;margin:0 auto;flex:none;display:flex;flex-direction:column;justify-content:space-evenly;text-align:center}
-body:has(#hud[hidden]) #overlay.open :is(.brand,.haz,.warn){display:none}
-body:has(#hud[hidden]) #overlay.open h1{margin:0;filter:drop-shadow(0 var(--p) 0 #4c2470)}
-body:has(#hud[hidden]) #overlay.open h1 img{margin:0 auto;width:calc(var(--cols)*var(--p)*var(--logo));image-rendering:pixelated;filter:none;animation:none}
-body:has(#hud[hidden]) #overlay.open h1 img+img{margin-top:var(--p)}
-body:has(#hud[hidden]) #overlay.open .tm>:not(.memo){animation:wipe .24s steps(4)}
-@keyframes wipe{from{clip-path:inset(0 0 100% 0)}}
-body:has(#hud[hidden]) #overlay.open .tm nav{display:grid}
-body:has(#hud[hidden]) #overlay.open .tm nav button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--p);width:100%;min-height:44px;padding:0;font-size:var(--f);line-height:1;color:var(--text);background:none;box-shadow:none;border-radius:0}
-body:has(#hud[hidden]) #overlay.open .tm nav span{flex:none;font-size:var(--f)}
-body:has(#hud[hidden]) #overlay.open .tm nav i{display:none}
-body:has(#hud[hidden]) #overlay.open .tm nav small{display:none;font-size:var(--f);color:var(--mute)}
-body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars]{flex-direction:row;gap:calc(var(--p)*4)}
-body:has(#hud[hidden]) #overlay.open .tm nav [data-act=chars] small{display:inline;color:var(--vio)}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:48px;color:var(--tox);box-shadow:inset 0 0 0 var(--p) #2a7a36}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main:first-child{color:var(--bg);background:var(--tox);box-shadow:inset 0 calc(var(--p)*-2) 0 #2a7a36}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main small{display:block;color:inherit}
-body:has(#hud[hidden]) #overlay.open .tm nav button.main+.main{margin-top:var(--p)}
-body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible){outline:0;background:#f4f1ff;color:var(--bg);box-shadow:inset 0 calc(var(--p)*-2) 0 #c9a46a}
-body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible) small{color:var(--bg)}
-body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::before,body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::after{content:'>';position:absolute;left:calc(var(--p)*3);animation:nudge .5s steps(2) infinite}
-body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible)::after{content:'<';left:auto;right:calc(var(--p)*3);animation-direction:reverse}
-@keyframes nudge{50%{translate:var(--p) 0}}
-body:has(#hud[hidden]) #overlay.open .tm nav button:active{translate:0 var(--p);filter:brightness(1.4)}
-body:has(#hud[hidden]) #overlay.open .tm dl{display:flex;justify-content:center;gap:calc(var(--p)*6);margin:0;padding-top:var(--p);border-top:var(--p) dashed #4c2470;line-height:1.2}
-body:has(#hud[hidden]) #overlay.open .tm dl div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0;border:0;background:none}
-body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:8ch;font-size:var(--f);color:var(--vio)}body:has(#hud[hidden]) #overlay.open .tm dl dd{font-size:var(--f);color:var(--text)}
-body:has(#hud[hidden]) #overlay.open .tm .memo{position:fixed;left:var(--nx);top:var(--ny);width:var(--nw);min-height:0;margin:0;padding:calc(var(--p)*2);border:var(--p) solid var(--bg);background:#ded0b0;color:var(--bg);font:var(--f)/1.2 CSPixel,monospace;text-align:left;text-transform:none}
+/* roster, file, settings, deployment and boot log sit inside the terminal frame */
+body:has(#hud[hidden]) #overlay.open:not(:has(>.tm)),#bootlog{top:var(--sy);left:var(--sx);width:var(--sw);height:var(--sh);right:auto;bottom:auto}
+body:has(#hud[hidden]) #overlay.open:not(:has(>.tm)){padding:var(--p);background:#120f1e}
 body:has(#hud[hidden]) #overlay.open :is(h2,.dep header,.win button,.dep>button,.roster nav button){font-family:CSPixel,monospace}
 body:has(#hud[hidden]) #overlay.open :is(.emp,.site) :is(small,span,em){font-size:12px;line-height:1.7}
-body:has(#hud[hidden]) #overlay.open .win{background:var(--panel);box-shadow:0 0 0 var(--p) #4c2470}
-body:has(#hud[hidden]) #overlay.open~button:not(#bootlog){left:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;top:var(--by);right:var(--br);height:calc(var(--p)*10);padding:0 var(--p);font:calc(var(--p)*6)/1 CSPixel,monospace!important;color:#0b0812;background:#ded0b0;border:var(--p) solid #0b0812;border-radius:0;box-shadow:0 var(--p) 0 #5c4c44}
-@media(min-width:700px){body:has(#hud[hidden]) #overlay.open .tm dl dt{max-width:none}}
-@media(max-height:700px){body:has(#hud[hidden]) #overlay.open h1 img+img{margin-top:0}body:has(#hud[hidden]) #overlay.open .tm nav button.main{min-height:44px}}
+body:has(#hud[hidden]) #overlay.open .win{background:var(--panel);box-shadow:0 0 0 var(--p) #4a4660}
+
+/* ---------- title: phone composition ---------- */
+body:has(#hud[hidden]) #overlay.open:has(>.tm){background:none;padding:calc(10px + var(--t)) calc(12px + var(--r)) calc(10px + var(--b)) calc(12px + var(--l))}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{width:100%;max-width:440px;min-height:100%;margin:auto;flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:center}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1{margin:clamp(34px,6vh,64px) 0 0;filter:drop-shadow(0 3px 0 #4c2470)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img{margin:0 auto;width:calc(var(--cols)*var(--logo));image-rendering:pixelated;filter:none;animation:none}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img+img{margin-top:var(--logo)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm>*,body:has(#hud[hidden]) #overlay.open:has(>.tm) .station>.term{animation:wipe .24s steps(4)}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .station{display:grid;grid-template-columns:100%;row-gap:22px;margin:4px 0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .memo{display:flex;align-items:center;justify-content:center;min-height:40px;margin:0 10px;padding:4px 6px;font:12px/16px CSPixel,monospace;color:#c9a46a}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .term{order:1;margin:0 12px;padding:10px 12px;text-align:left;font-size:12px;line-height:16px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .bay{order:2;height:56px;margin-top:10px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who{display:flex;flex-direction:column;margin-bottom:6px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who small{font-size:12px;color:var(--mute)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who b{font-size:18px;line-height:22px;color:var(--text)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span{color:#c9a46a}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dl{margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dl div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border:0;border-top:2px dotted #4a4660}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dt{color:var(--mute)} body:has(#hud[hidden]) #overlay.open:has(>.tm) dd{color:var(--text)}
+
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:46px;padding:5px 8px;border-radius:0;clip-path:none;font-size:12px;line-height:14px;text-transform:uppercase;color:var(--text);background:#211a2e;box-shadow:0 0 0 2px #0b0812,inset 0 2px 0 #4a4660,inset 0 -3px 0 #120f1e}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav span{font-size:inherit}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav small{display:none;font-size:12px;line-height:14px;color:#c9a46a}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav [data-act=chars] small{display:block}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main{grid-column:1/-1;min-height:52px;font-size:18px;line-height:18px;background:#2f2640;box-shadow:0 0 0 2px #0b0812,inset 4px 0 0 #7dff5a,inset 0 2px 0 #4a4660,inset 0 -3px 0 #120f1e}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main small{display:block}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel{color:#0b0812;background:#7dff5a;box-shadow:0 0 0 2px #0b0812,inset 0 2px 0 #c8ffb4,inset 0 -4px 0 #2a7a36}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel small{color:#0b0812}
+/* pixel arrow on the selected option */
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel::before{content:'';position:absolute;left:10px;top:50%;width:3px;height:15px;margin-top:-9px;background:currentColor;box-shadow:3px 0 0 -0px currentColor;clip-path:none}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel::before{width:9px;clip-path:polygon(0 0,3px 0,3px 3px,6px 3px,6px 6px,9px 6px,9px 9px,6px 9px,6px 12px,3px 12px,3px 15px,0 15px);box-shadow:none}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button:focus-visible{outline:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel:focus-visible small{color:#0b0812}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button:active{translate:0 2px;transform:none;filter:brightness(1.25)}
+
+/* short phones: the employee stands beside the terminal */
+@media(max-height:699px){
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1{margin-top:38px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{gap:8px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .station{grid-template-columns:44px 1fr;row-gap:18px;margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .memo{grid-column:1/-1;min-height:36px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .bay{order:1;height:auto;margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .term{order:2;margin-left:8px;padding:6px 10px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who{margin-bottom:3px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who b{font-size:12px;line-height:16px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav{gap:6px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who small,body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span{display:none}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dl div{padding:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button{min-height:44px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main{min-height:46px;gap:2px}
+}
+
+/* tablets held upright: keep the composition together */
+@media(min-width:700px) and (max-aspect-ratio:21/20){
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{min-height:min(100%,960px)}
+}
+
+/* ---------- title: desktop composition ---------- */
+@media(min-width:760px) and (min-aspect-ratio:21/20){
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{display:grid;max-width:none;grid-template-columns:minmax(0,504px) minmax(0,396px);grid-template-areas:'logo station' 'nav station';grid-template-rows:auto auto;column-gap:clamp(40px,11vw,148px);row-gap:clamp(20px,4vh,40px);justify-content:center;align-content:center;text-align:left}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1{grid-area:logo;align-self:end;margin:60px 0 0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img{margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img+img{margin-top:var(--logo)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .station{grid-area:station;align-self:end;row-gap:calc(var(--a)*11);margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .memo{min-height:60px;margin:0;font-size:18px;line-height:22px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .term{margin:0 calc(var(--a)*7);padding:16px 18px;font-size:18px;line-height:24px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who small,body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span,body:has(#hud[hidden]) #overlay.open:has(>.tm) .who{font-size:12px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who b{font-size:24px;line-height:32px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span{font-size:18px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dl div{padding:4px 0;border-top-width:3px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .bay{height:calc(var(--a)*28);margin-top:calc(var(--a)*18 - var(--a)*11 + 6px)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav{grid-area:nav;align-self:start;grid-template-columns:1fr;gap:12px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button,body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav [data-act=chars]{flex-direction:row;justify-content:space-between;min-height:48px;padding:6px 20px 6px 36px;font-size:18px;line-height:24px;text-align:left}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav small{display:block;font-size:12px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main{min-height:62px;font-size:24px;line-height:24px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel{translate:9px 0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel:active{translate:9px 2px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel::before{left:14px}
+}
+@media(min-width:760px) and (min-aspect-ratio:21/20) and (max-height:700px){
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1{margin-top:24px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{row-gap:14px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .station{row-gap:22px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav{gap:7px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button,body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav [data-act=chars]{min-height:44px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main{min-height:46px;font-size:18px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .bay{height:72px;margin-top:calc(var(--a)*11)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span,body:has(#hud[hidden]) #overlay.open:has(>.tm) .who small{display:none}
+}
+/* phone on its side */
+@media(max-height:500px) and (min-aspect-ratio:11/10){
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm{display:grid;max-width:760px;min-height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'logo nav' 'station nav';column-gap:20px;row-gap:8px;align-content:center}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1{grid-area:logo;margin:22px 0 0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img{margin:0 auto;width:calc(var(--cols)*5px)}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) h1 img+img{margin-top:4px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .station{grid-area:station;grid-template-columns:40px 1fr;row-gap:14px;margin:0 0 6px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .memo{grid-column:1/-1;min-height:32px;font-size:12px;line-height:14px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .bay{order:1;height:auto;margin:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .term{order:2;margin:0 8px;padding:4px 10px;font-size:12px;line-height:14px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who{margin:0} body:has(#hud[hidden]) #overlay.open:has(>.tm) .who small,body:has(#hud[hidden]) #overlay.open:has(>.tm) .who span{display:none}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .who b{font-size:12px;line-height:16px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) dl div{padding:0}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav{grid-area:nav;align-self:center;grid-template-columns:1fr 1fr;gap:7px}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button,body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav [data-act=chars]{flex-direction:column;justify-content:center;min-height:44px;padding:4px 8px;font-size:12px;line-height:14px;text-align:center}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav small{display:none} body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav [data-act=chars] small{display:block}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main{min-height:48px;font-size:18px} body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.main small{display:block}
+body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm nav button.sel{translate:none}
+}
+
+/* sound switch: a small plate with a finger-sized hit area */
+body:has(#hud[hidden]) #overlay.open~button:not(#bootlog){left:auto!important;transform:none!important;opacity:1!important;right:calc(8px + var(--r));bottom:auto!important;top:calc(6px + var(--t));height:28px;min-height:0;padding:0 8px;font:12px/1 CSPixel,monospace!important;color:#f4f1ff;background:#211a2e;border:2px solid #0b0812;border-radius:0;clip-path:none;box-shadow:inset 0 2px 0 #4a4660}
+body:has(#hud[hidden]) #overlay.open~button:not(#bootlog)::after{content:'';position:absolute;inset:-9px -6px}
+@media(min-width:760px) and (min-aspect-ratio:21/20){body:has(#hud[hidden]) #overlay.open~button:not(#bootlog){top:auto;bottom:calc(16px + var(--b))!important}}
+
 #bootlog{position:fixed;z-index:2;display:flex;flex-direction:column;gap:calc(var(--p)*3);overflow:hidden;padding:calc(var(--p)*4);border:0;border-radius:0;background:#0b0812;color:#7dff5a;text-align:left;font:calc(var(--p)*6)/1.2 CSPixel,monospace}
 #bootlog span{display:flex;justify-content:space-between;animation:line .01s both}#bootlog em{font-style:normal;color:#d9d6ea}#bootlog small{margin-top:auto;font-size:inherit;color:#8a86a0}
 @keyframes line{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){body:has(#hud[hidden]) #overlay.open .tm>*,body:has(#hud[hidden]) #overlay.open .tm nav button::before,body:has(#hud[hidden]) #overlay.open .tm nav button::after,#bootlog span{animation:none!important}}
-body:has(#hud[hidden]) #overlay.open .tm .memo{padding:var(--p);line-height:1.1}
-body:has(#hud[hidden]) #overlay.open .tm .memo::after{content:'';position:absolute;bottom:calc(var(--p)*-3);right:calc(var(--p)*5);width:calc(var(--p)*3);height:calc(var(--p)*3);background:#ded0b0}
-@media(max-aspect-ratio:11/10){body:has(#hud[hidden]) #overlay.open .tm .memo::after{right:auto;bottom:auto;left:calc(var(--p)*-3);top:calc(var(--p)*5)}}
-@media(max-height:700px){body:has(#hud[hidden]) #overlay.open .tm:has(.main+.main) dl{display:none}}
+@media(prefers-reduced-motion:reduce){body:has(#hud[hidden]) #overlay.open:has(>.tm) .tm>*,body:has(#hud[hidden]) #overlay.open:has(>.tm) .station>.term,#bootlog span{animation:none!important}}
