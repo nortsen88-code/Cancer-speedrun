@@ -2,25 +2,56 @@
 #shop *{box-sizing:border-box}
 #shop button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .vm,.load{max-width:460px;margin:0 auto}
-.vm{padding:10px;border:4px solid #171a1d;border-radius:12px;background:radial-gradient(circle,#8b9096 2px,#111 3px,#0000 4px) -3px -3px/calc(100% - 8px) calc(100% - 8px),repeating-linear-gradient(103deg,#0000 0 23px,#ffffff08 24px,#0000 25px),linear-gradient(90deg,#3a3f43,#24272b 12%,#2d3135 85%,#17191c);box-shadow:inset 0 0 0 2px #4b5156,0 8px 24px #000}
-.vm h2{margin:4px 0 8px;text-align:center;font-size:15px;letter-spacing:3px;color:#7dff5a;text-shadow:0 0 8px #7dff5a;background:#08100a;padding:5px}
-.glass{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 5px;padding:6px;background:#07100c;border:5px solid #111315;box-shadow:inset 0 8px 18px #7dff5a30}
-.glass:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 30%,#ffffff12 36%,#0000 47%),repeating-linear-gradient(#0000 0 3px,#0003 4px)}
-#shop .slot{display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px;background:none;border:0;border-bottom:7px solid #596066;text-align:center}
-#shop .slot.on{background:#7dff5a1c;box-shadow:inset 0 0 0 2px #7dff5a}
-.slot svg{width:54px;height:54px}.slot b{font-size:11px}.slot small{font-size:10px;color:#a7a3b8;flex:1}
-.code{align-self:flex-start;background:#7dff5a;color:#061006;padding:0 4px;font-weight:700}
-.tag{margin:3px 0;padding:1px 8px;background:#e8e0bd;color:#111;font-weight:700}
-.tag.no{background:#5a1c27;color:#ff9aaa}
-.panel{margin-top:8px;padding:8px;background:#15171a;border:2px inset #555b60}
-.lcd{min-height:52px;padding:5px 7px;background:#061008;color:#7dff5a;border:2px solid #000}
-.lcd.bad{color:#ff6b7f}
-.keys{display:flex;gap:6px;margin-top:8px}
-#shop .key{flex:1;min-width:0;min-height:48px;border:2px outset #777d82;border-radius:6px;background:#34383d;font-weight:700;box-shadow:0 3px 0 #000}
-#shop .key.buy{background:#1f6b2a;color:#dfffd6}
-#shop .key:active{transform:translateY(3px);box-shadow:none}
-#shop .key:disabled{opacity:.35}
-.tray{margin:12px 12% 4px;height:44px;background:#000;border:4px ridge #5b6166;text-align:center;padding-top:10px;letter-spacing:4px;color:#596066}
+/* cabinet: hard edges, 2-4px pixel steps, light from top left */
+.vm{position:relative;padding:16px 14px 10px 18px;background:#353d3b;border:4px solid #000;box-shadow:inset 2px 2px 0 #9aa6a0,inset 6px 6px 0 #56615d,inset -2px -2px 0 #4b5552,inset -8px -8px 0 #1b2120,0 6px 0 #000}
+/* scratches, rust and drips */
+.vm:before{content:'';position:absolute;inset:8px;pointer-events:none;background:linear-gradient(#8b958f 0 0) 96% 12%/10px 2px,linear-gradient(#8b958f 0 0) 94% 12.6%/8px 2px,linear-gradient(#8b958f 0 0) 12% 98%/18px 2px,linear-gradient(#7a4a24 0 0) 0 38%/4px 18px,linear-gradient(#5a341c 0 0) 0 41%/2px 30px,linear-gradient(#7a4a24 0 0) 100% 70%/4px 22px,linear-gradient(#5a341c 0 0) 4% 100%/22px 4px;background-repeat:no-repeat}
+/* screws and left-hand door hinges */
+.vm:after{content:'';position:absolute;inset:6px 4px;pointer-events:none;--s:linear-gradient(135deg,#d5ddd8 0 35%,#000 35% 65%,#77817d 65%);background:var(--s) 0 0/6px 6px,var(--s) 100% 0/6px 6px,var(--s) 0 100%/6px 6px,var(--s) 100% 100%/6px 6px,linear-gradient(#000 0 4px,#9aa6a0 4px 8px,#4b5552 8px 30px,#000 30px) 0 18%/8px 34px,linear-gradient(#000 0 4px,#9aa6a0 4px 8px,#4b5552 8px 30px,#000 30px) 0 82%/8px 34px;background-repeat:no-repeat}
+/* window: steel frame, tube light, two glare streaks */
+.glass{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px 6px 6px;margin-top:18px;background:#050807;border:4px solid #000;box-shadow:0 0 0 2px #c3ccc7,0 0 0 6px #6d7773,0 0 0 8px #000}
+.glass:before{content:'';position:absolute;top:3px;left:12%;right:12%;height:4px;background:#d8ffc4;box-shadow:0 0 0 2px #3f6b34,0 6px 8px #8dff3f40}
+.glass:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 6px 6px 0 #0006;background:linear-gradient(115deg,#0000 20%,#ffffff12 20% 26%,#0000 26% 29%,#ffffff0d 29% 31%,#0000 31% 72%,#ffffff08 72% 76%,#0000 76%)}
+/* bays */
+#shop .slot{display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 4px 6px;text-align:center;border:0;border-bottom:8px solid #77817d;background:linear-gradient(#25382a 0 28px,#1a2820 28px 64px,#101915 64px);box-shadow:inset 2px 0 0 #000,inset -2px 0 0 #000,0 2px 0 #c3ccc7}
+#shop .slot.on{background:linear-gradient(#3f6b34 0 28px,#28441f 28px 64px,#16250f 64px);box-shadow:inset 0 0 0 2px #000,inset 0 0 0 4px var(--tox),0 2px 0 var(--tox)}
+#shop .slot.held{border-bottom-color:#ffb52e}
+.code{align-self:flex-start;background:#000;color:var(--tox);padding:0 4px;font-weight:700;border:2px solid #56615d}
+.held .code{color:#ffb52e;border-color:#ffb52e}
+/* packaging by category, rarity on the frame */
+.pack{position:relative;display:flex;align-items:flex-end;justify-content:center;width:72px;height:72px;margin-top:2px;padding-bottom:6px;border:4px solid #000;outline:2px solid var(--rc);box-shadow:6px 6px 0 #0008}
+.k-weapon .pack{background:#6e5426;box-shadow:inset 0 10px 0 #d9b52e,inset 4px 0 0 #8f7034,inset -4px -4px 0 #3d2e14,6px 6px 0 #0008}
+.k-item .pack{background:#b9c2bd;box-shadow:inset 0 10px 0 #e8e0bd,inset 4px 0 0 #dfe6e2,inset -4px -4px 0 #7d8782,6px 6px 0 #0008}
+.k-item .pack:before{content:'';position:absolute;top:3px;width:16px;height:4px;background:#000}
+.k-up .pack{width:60px;background:#3d2f57;box-shadow:inset 0 8px 0 #a477ff,inset 4px 0 0 #574478,inset -4px -4px 0 #241b36,6px 6px 0 #0008}
+.on .pack{transform:translateY(-3px)}
+.slot svg{width:50px;height:50px}
+.coil{width:72px;height:10px;margin:2px 0 4px;background:repeating-linear-gradient(90deg,#0000 0 2px,#dfe6e2 2px 6px,#6d7773 6px 8px,#0000 8px 12px)}
+.slot b{font-size:11px}.slot small{font-size:10px;color:#b4b1c4;flex:1}
+.rar{letter-spacing:2px;margin:2px 0;padding:0 5px;font-size:10px;color:var(--rc);background:#000;border:2px solid var(--rc);text-transform:uppercase}
+.slot.poor .pack{filter:brightness(.45) saturate(.5)}
+.tag{margin-top:4px;padding:1px 10px;background:#061008;color:var(--tox);font-weight:700;border:2px solid #000;box-shadow:0 0 0 2px #77817d}
+.tag.no{color:#ff7688;background:#22080d;box-shadow:0 0 0 2px var(--red)}
+.slot.empty{justify-content:center;min-height:160px}
+.empty .coil{margin:auto 0 8px}.empty em{margin-bottom:auto;padding:2px 6px;font-style:normal;color:var(--mute);background:#000;border:2px solid #56615d}
+/* control deck */
+.panel{margin-top:16px;padding:10px 8px;background:#4b5552;border:4px solid #000;box-shadow:inset 2px 2px 0 #9aa6a0,inset -4px -4px 0 #252c2b}
+.lcd{min-height:54px;padding:6px 8px;background:repeating-linear-gradient(#0b1a0d 0 2px,#061008 2px 4px);color:var(--tox);border:4px solid #000;box-shadow:0 0 0 2px #9aa6a0}.lcd.bad{color:#ff7688}
+.pad,.keys{display:flex;gap:6px;margin-top:10px}
+#shop .key{flex:1;min-width:0;min-height:44px;border:2px solid #000;border-radius:0;background:#6d7773;color:#fff;text-shadow:1px 1px 0 #000;font-weight:700;box-shadow:inset 2px 2px 0 #fff6,inset -2px -6px 0 #0007,0 3px 0 #000}
+#shop .key.lit{background:#e8e0bd;color:#000;text-shadow:none}
+#shop .key.amber{background:#ffb52e;color:#000;text-shadow:none}
+#shop .key.buy{background:var(--tox);color:var(--bg);text-shadow:none}
+#shop .key:active:not(:disabled){transform:translateY(3px);box-shadow:inset 2px 3px 0 #0008}
+#shop .key:disabled{color:#8b958f;text-shadow:none;cursor:default;background:repeating-linear-gradient(135deg,#2b3231 0 4px,#252b2a 4px 8px);box-shadow:inset 0 2px 0 #0008}
+.coin{flex:0 0 44px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;font-weight:700;color:#000;border:2px solid #000;background:linear-gradient(#000 0 0) 50% 6px/6px 20px no-repeat,#c3ccc7;box-shadow:inset -4px -4px 0 #77817d}
+.plates{display:flex;justify-content:space-between;align-items:center;margin:14px 6px 0;font-size:9px;font-weight:700;line-height:1.3;text-align:center}
+.maker{padding:3px 8px;color:#241b06;background:#b99c4a;border:2px solid #000;box-shadow:inset 2px 2px 0 #e6cf84}
+.warn{padding:3px 8px;color:#000;background:#ffb52e;border:4px solid;border-image:repeating-linear-gradient(45deg,#000 0 4px,#ffb52e 4px 8px) 4}
+/* dispenser */
+.tray{position:relative;margin:12px 6% 0;height:60px;padding-top:34px;text-align:center;letter-spacing:4px;color:#e8ece6;text-shadow:1px 1px 0 #000;border:4px solid #000;box-shadow:0 0 0 2px #c3ccc7,0 0 0 6px #56615d,0 0 0 8px #000;background:linear-gradient(#000 0 22px,#9aa6a0 22px 26px,#000 26px 28px,#6d7773 28px 44px,#4b5552 44px)}
+.tray:before,.tray:after{content:'';position:absolute;top:22px;left:6px;width:6px;height:10px;background:#000}.tray:after{left:auto;right:6px}
+.feet{height:10px;margin:16px 0 -10px;background:linear-gradient(90deg,#000 0 44px,#0000 44px calc(100% - 44px),#000 calc(100% - 44px))}
 .load{margin-top:18px;border:2px solid #3a3f43;padding:8px}
 .load p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;border-bottom:1px solid #222}
 #shop .load .key{flex:none;min-height:40px;padding:0 10px}
@@ -28,19 +59,6 @@
 .drop{position:fixed;z-index:60;pointer-events:none;width:54px;height:54px}
 /* in-world skin: flat panels, cut corners and HUD palette from style.css */
 #shop{background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,"Roboto Mono",Consolas,monospace;image-rendering:pixelated}
-.vm{border:0;border-radius:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 6px #2b3330}
-.vm h2{color:var(--tox);text-shadow:2px 2px 0 #000;background:#000;border-bottom:4px solid;border-image:repeating-linear-gradient(90deg,#8a7420 0 8px,#000 8px 16px) 4}
-.glass{border:4px solid #000;background:#0b0f0d;box-shadow:none}
-.glass:after{background:repeating-linear-gradient(#0000 0 2px,#0005 2px 3px)}
-#shop .slot{background:var(--panel);border-bottom:4px solid #000;box-shadow:inset 0 0 0 1px #2b3330;clip-path:var(--cut);margin-bottom:5px}
-#shop .slot.on{background:var(--raise);box-shadow:inset 0 0 0 3px var(--tox)}
-.code{background:#000;color:var(--tox)}
-.tag{background:#000;color:var(--tox);border:1px solid}.tag.no{background:#000;color:var(--red)}
-.panel{border:0;background:#0d1010;box-shadow:inset 0 0 0 2px #000}
-.lcd{background:#000;color:var(--tox);border:0;border-left:4px solid var(--tox)}.lcd.bad{color:var(--red);border-color:var(--red)}
-#shop .key{border:0;border-radius:0;clip-path:var(--cut);background:var(--raise);box-shadow:inset 0 -4px 0 #000}
-#shop .key.buy{background:var(--tox);color:var(--bg)}
-.tray{border:4px solid #000;background:repeating-linear-gradient(#000 0 5px,#1d2222 5px 7px);color:var(--mute)}
 .load{border:0;background:var(--panel);clip-path:var(--cut)}
 #boon{position:fixed;inset:0;z-index:70;display:none;overflow:auto;background:#000d;padding:16px}
 #boon div{margin:auto;width:100%;max-width:340px;background:var(--panel);box-shadow:inset 0 0 0 3px var(--vio);clip-path:var(--cut);padding:18px;text-align:center}
@@ -50,3 +68,46 @@
 
 /* room for the fixed sound button under the last shop button */
 #shop { box-sizing: border-box; padding-bottom: 48px; }
+
+/* type: CSPixel is 6px tall per em, so only 12/18/24px stay crisp. Body text keeps the game monospace. */
+#shop .vm,#shop .load,#shop .key{font-family:CSPixel,monospace;font-weight:400;font-synthesis:none;-webkit-font-smoothing:none;letter-spacing:0;font-size:12px}
+#shop .slot{font-family:inherit;font-weight:400}
+/* manufacturer nameplate: brass frame, black enamel, cast letters */
+#shop .plate{position:relative;margin:0;padding:10px 8px 8px;font-size:12px;font-weight:400;text-align:center;letter-spacing:0;text-shadow:none;background:#0b120e;border:4px solid #b99c4a;outline:2px solid #000;box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #26352b,0 -2px 0 2px #e6cf84,0 4px 0 2px #5f4d1c,0 6px 0 2px #000}
+.plate small{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;color:#e6cf84}
+.plate small:before,.plate small:after{content:'';width:36px;height:6px;background:linear-gradient(#b99c4a 0 2px,#0000 2px 4px,#b99c4a 4px)}
+.plate .mark{display:block;width:284px;height:40px;margin:8px auto 6px;overflow:visible;shape-rendering:crispEdges}
+.mark .cast{fill:#1d5c24}.mark .face{fill:#8dff3f}.mark .shine{fill:#e4ffd0;clip-path:inset(0 0 66% 0)}
+.plate span{display:block;color:#9aa398}
+/* corner rivets and two status lamps */
+.plate:before{content:'';position:absolute;inset:3px;--r:linear-gradient(#e6cf84 0 2px,#8a7420 2px);background:var(--r) 0 0/4px 4px,var(--r) 100% 0/4px 4px,var(--r) 0 100%/4px 4px,var(--r) 100% 100%/4px 4px;background-repeat:no-repeat}
+.plate:after{content:'';position:absolute;right:10px;bottom:10px;width:6px;height:6px;background:var(--tox);box-shadow:0 0 0 2px #000,-12px 0 0 #ffb52e,-12px 0 0 2px #000}
+/* product cards */
+#shop .slot b{font-size:18px;line-height:18px;color:#fff;text-shadow:2px 2px 0 #000;margin:4px 0;font-weight:400;text-wrap:balance}
+#shop .slot small{font:11px/1.5 ui-monospace,Menlo,"Roboto Mono",Consolas,monospace;color:#cbc8d8;text-wrap:pretty;padding:0 2px}
+#shop .code{font-size:12px;padding:2px 4px}
+.rar{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 8px 2px;font-size:12px;letter-spacing:0;text-transform:uppercase}
+.rar u{width:calc(var(--n)*8px - 2px);height:6px;text-decoration:none;background:repeating-linear-gradient(90deg,var(--rc) 0 6px,#0000 6px 8px)}
+#shop .tag{font-size:18px;line-height:18px;padding:4px 10px 2px;font-weight:400;min-width:64px}
+.tag i{display:block;font-style:normal;font-size:12px}
+.empty em{font-size:18px;color:#e8ece6;border:4px double #8b958f;padding:6px 8px}
+/* LCD */
+.lcd{font-size:12px;line-height:18px;text-shadow:2px 2px 0 #1d5c24;text-align:left}.lcd.bad{text-shadow:2px 2px 0 #4a1019}
+.cash{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding-bottom:4px;border-bottom:2px dashed currentColor}.cash b{font-size:24px;font-weight:400}
+/* keycaps and labels */
+#shop .key{font-size:18px;line-height:18px;padding:4px 2px 8px}
+#shop .pad .key{font-size:12px}
+.coin,.plates{font-size:12px;font-weight:400}.plates{line-height:14px}
+.tray{font-size:18px;letter-spacing:2px}
+#shop .load b{font-size:18px;font-weight:400}#shop .load p{line-height:18px}
+@media(max-width:379px){.plate .mark{width:213px;height:30px}#shop .slot b{font-size:12px;line-height:14px}#shop .key{font-size:12px}}
+#shop .keys .key{white-space:nowrap}#shop .keys .key:last-child{flex:1.4}
+
+/* rarity-lit compartments: stepped light behind the product, dithered band edges */
+.slot.r-common{--hi:#3a443d;--mid:#2a322d;--lo:#19201c}
+.slot.r-uncommon{--hi:#22532a;--mid:#173a1d;--lo:#0c2311}
+.slot.r-rare{--hi:#20417c;--mid:#162d59;--lo:#0c1934}
+.slot.r-epic{--hi:#432870;--mid:#2f1b50;--lo:#1b0f30}
+.slot.r-legendary{--hi:#6e4d12;--mid:#4f360c;--lo:#2d1e06}
+#shop .slot[class*=" r-"]{background:linear-gradient(var(--hi) 0 0) 50% 20px/96px 64px no-repeat,linear-gradient(var(--hi) 0 0) 50% 12px/80px 80px no-repeat,repeating-conic-gradient(var(--hi) 0 25%,#0000 0 50%) 0 28px/4px 4px repeat-x,repeating-conic-gradient(var(--mid) 0 25%,#0000 0 50%) 0 96px/4px 4px repeat-x,linear-gradient(var(--hi) 0 28px,var(--mid) 28px 96px,var(--lo) 96px)}
+.rar{background:var(--lo,#000)}
