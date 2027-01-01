@@ -47,3 +47,6 @@
 #boon h2{color:var(--tox)}#boon h3{color:var(--vio);margin:12px 0 4px}#boon p{margin:8px 0}#boon button{width:100%;margin-top:10px}
 #boon.on{display:flex}
 #shop .load p svg { width: 22px; height: 22px; flex: none; vertical-align: middle; margin-right: 6px; }
+
+/* room for the fixed sound button under the last shop button */
+#shop { box-sizing: border-box; padding-bottom: 48px; }
