@@ -111,3 +111,43 @@
 .slot.r-legendary{--hi:#6e4d12;--mid:#4f360c;--lo:#2d1e06}
 #shop .slot[class*=" r-"]{background:linear-gradient(var(--hi) 0 0) 50% 20px/96px 64px no-repeat,linear-gradient(var(--hi) 0 0) 50% 12px/80px 80px no-repeat,repeating-conic-gradient(var(--hi) 0 25%,#0000 0 50%) 0 28px/4px 4px repeat-x,repeating-conic-gradient(var(--mid) 0 25%,#0000 0 50%) 0 96px/4px 4px repeat-x,linear-gradient(var(--hi) 0 28px,var(--mid) 28px 96px,var(--lo) 96px)}
 .rar{background:var(--lo,#000)}
+
+/* PHONE FIT: fill the dynamic viewport; cards take whatever the fixed hardware leaves */
+@media (max-width:600px){
+#shop{padding:max(4px,env(safe-area-inset-top)) 4px 0}
+.vm{--bar:0px;display:flex;flex-direction:column;padding:6px 8px 6px 10px;min-height:calc(100vh - var(--bar) - 10px);min-height:calc(100dvh - var(--bar) - max(4px,env(safe-area-inset-top)) - env(safe-area-inset-bottom) - 6px)}
+#shop:has(.nextshift) .vm{--bar:52px}
+#shop .nextshift{margin:0 88px 4px 0!important;padding:3px!important;font-size:10px;line-height:1.3}
+#shop .plate{padding:2px 6px 3px}.plate small{font-size:12px;line-height:14px}.plate .mark{width:213px;height:30px;margin:4px auto 2px}.plate span{line-height:12px}
+.glass{flex:1 0 auto;grid-auto-rows:1fr;gap:4px;padding:9px 4px 4px;margin-top:14px}
+#shop .slot{position:relative;flex-flow:row wrap;justify-content:center;align-content:flex-start;gap:2px 4px;padding:4px 3px;border-bottom-width:6px}
+.slot>*{flex:0 0 100%}
+#shop .code{position:absolute;top:3px;left:3px}
+.slot .pack{flex:0 0 56px;width:56px;height:56px;margin:0 calc(50% - 28px);padding-bottom:4px}
+.slot.k-item svg,.slot.k-weapon svg{width:40px;height:40px}.slot.k-up .pack{padding-bottom:0}.slot.k-up svg{width:48px;height:48px}
+.slot .coil{flex:0 0 72px;height:4px;margin:0 calc(50% - 36px)}
+#shop .slot b{margin:0}
+#shop .slot small{order:1;flex:0 0 100%;line-height:1.25;padding:0}
+.slot .rar{order:2;flex:0 0 auto;margin:0;gap:2px;padding:2px 3px 0}
+#shop .slot .tag{order:3;flex:0 0 auto;margin:0;min-width:0;padding:3px 5px 1px;align-self:center}.tag i{line-height:12px}
+#shop .slot.empty{align-content:center;min-height:0}.slot.empty .coil{margin:0 0 6px}.empty em{flex:0 0 auto}
+.panel{margin-top:10px;padding:5px 6px 8px}
+.lcd{min-height:62px;padding:2px 6px;line-height:15px}.cash{margin-bottom:2px;padding-bottom:2px}.cash b{font-size:18px;line-height:18px}
+.pad,.keys{margin-top:6px}#shop .key{min-height:44px;padding:2px 2px 6px}
+.feet{height:6px;margin:8px 0 -8px}
+#shop .load{margin:10px auto calc(12px + env(safe-area-inset-bottom))}
+/* sound switch moves off the controls to the top corner */
+body:has(#shop[style*="block"])>button{left:auto!important;transform:none!important;bottom:auto!important;right:14px;top:calc(max(4px,env(safe-area-inset-top)) + 10px);min-height:0;height:20px;padding:0 4px;font:12px/20px CSPixel,monospace!important;opacity:1!important}
+body:has(#shop[style*="block"])>button:after{content:'';position:absolute;inset:-10px -6px}
+body:has(#shop .nextshift):has(#shop[style*="block"])>button{right:4px}
+}
+/* lower hardware shares one row when there is width for it */
+@media (min-width:360px) and (max-width:600px){
+.plates{position:relative;z-index:1;height:44px;margin:8px 0 -44px;pointer-events:none}
+.warn,.maker{padding:2px 3px}
+.tray{margin:8px 108px 0;height:44px;padding-top:22px;background:linear-gradient(#000 0 14px,#9aa6a0 14px 18px,#000 18px 20px,#6d7773 20px 32px,#4b5552 32px)}
+.tray:before,.tray:after{top:14px}
+}
+@media (max-width:600px){#shop .slot small{font-size:10.5px;line-height:1.2}.lcd{min-height:52px}.glass{margin-top:12px}}
+@media (max-width:600px){#shop .slot{row-gap:1px;padding-top:2px;padding-bottom:2px}#shop .code{top:2px}}
+@media (max-width:600px){.slot .coil{position:relative;z-index:1}}
