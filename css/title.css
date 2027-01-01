@@ -1,9 +1,6 @@
 #overlay.open .win{animation:boot .18s ease-out}
 @keyframes boot{from{opacity:0;transform:translateY(8px);clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 #overlay.title{background:repeating-linear-gradient(#0000 0 3px,#0004 3px 4px),radial-gradient(ellipse at 50% 15%,#14201466,#08090af2 70%);padding:calc(10px + var(--t)) 12px calc(10px + var(--b))}
-#overlay.title:before{content:'';position:fixed;inset:auto 0 0;height:32vh;pointer-events:none;opacity:.55;background:#030404;clip-path:polygon(0 40%,7% 40%,7% 10%,11% 10%,11% 55%,22% 55%,22% 30%,28% 45%,28% 70%,72% 70%,72% 35%,80% 35%,80% 0,83% 0,83% 50%,92% 50%,92% 25%,100% 25%,100% 100%,0 100%)}
-#overlay.title:after{content:'';position:fixed;top:0;left:20%;right:20%;height:3px;background:var(--tox);box-shadow:0 0 28px 6px #8dff3f55;animation:tube 7s steps(1) infinite;pointer-events:none}
-@keyframes tube{0%,100%{opacity:.8}61%{opacity:.2}63%{opacity:.8}65%{opacity:.3}67%{opacity:.8}}
 .tm{position:relative;z-index:1;margin:auto;width:100%;max-width:400px;text-align:center;animation:boot .22s ease-out}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:var(--mute)}.brand b{background:var(--tox);color:var(--bg);padding:2px 6px;font-size:12px}
 .haz{height:6px;margin:6px 0 12px;background:repeating-linear-gradient(135deg,#8a7420 0 8px,#000 8px 16px)}
@@ -18,4 +15,50 @@
 .tm dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}.tm dl div{background:#000;padding:4px}.tm dt{font-size:10px;color:var(--mute)}.tm dd{color:var(--vio);font-weight:700}
 .memo{min-height:3em;font-size:11px;text-transform:uppercase;border-left:3px solid var(--red);padding:2px 8px;text-align:left;background:#000a}
 @media(min-width:900px){.tm{max-width:860px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:40px;align-items:center}.brand,.haz{grid-column:1/-1}.tm h1{grid-area:3/1}.tm .warn{grid-area:4/1}.tm nav{grid-area:3/2/span 3}.tm dl{grid-area:5/1}.memo{grid-column:1/-1}.tm h1 img{width:calc(var(--cols)*9px)}}
-@media(prefers-reduced-motion:reduce){.tm,.tm h1 img,#overlay.title:after,#overlay.open .win{animation:none}}
+@media(prefers-reduced-motion:reduce){.tm,.tm h1 img,#overlay.open .win{animation:none}}
+
+/* CRT monitor. Applies to menus only (HUD hidden); in-run overlays are unchanged. */
+:root{--cx:max(6px,calc((100vw - 980px)/2));--cy:6px;--bz:14px;--chin:64px}
+@media(min-width:700px) and (min-height:501px){:root{--cy:18px;--bz:26px;--chin:94px}}
+#case,#glass{display:none;position:fixed;pointer-events:none}
+body:has(#hud[hidden]) #overlay.open{--bg:#031007;--panel:#06180d;--raise:#0c2916;--tox:#63ff8a;--text:#c4ffd2;--mute:#79c98c;--vio:#ffb84a;--red:#ffb84a;
+ top:calc(var(--cy) + var(--bz) + var(--t));bottom:calc(var(--cy) + var(--chin) + var(--b));left:calc(var(--cx) + var(--bz));right:calc(var(--cx) + var(--bz));
+ padding:12px 10px;color:var(--text);background:radial-gradient(ellipse at 50% 45%,#0b2a16,#020a05 85%);border-radius:22px/18px;
+ font-family:ui-monospace,"Courier New",monospace;text-shadow:0 0 5px #63ff8a66;box-shadow:0 0 0 3px #11110d,0 0 0 8px #7f7862,0 0 0 10px #e6dfc8}
+body:has(#hud[hidden]) #overlay.open button{font-family:inherit}
+body:has(#hud[hidden]) #overlay.open>*{animation:warm .22s ease-out}
+@keyframes warm{from{opacity:0;transform:scaleY(.04);filter:brightness(3)}}
+body:has(#hud[hidden]) #overlay.open~#case{display:block;z-index:1;left:var(--cx);right:var(--cx);top:calc(var(--cy) + var(--t));bottom:calc(var(--cy) + var(--b));border-radius:20px 20px 12px 12px;
+ background:linear-gradient(165deg,#d8d0b6,#c2b99c 45%,#a59d84);box-shadow:inset 2px 3px 0 #eee8d4,inset -3px -6px 0 #756e5a,0 20px 40px #000,0 0 0 100vmax #080907}
+body:has(#hud[hidden]) #overlay.open~#glass{display:block;z-index:3;overflow:hidden;border-radius:22px/18px;top:calc(var(--cy) + var(--bz) + var(--t));bottom:calc(var(--cy) + var(--chin) + var(--b));left:calc(var(--cx) + var(--bz));right:calc(var(--cx) + var(--bz));
+ box-shadow:inset 0 0 36px 8px #000c,inset 0 8px 14px #fff1;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px);animation:flicker 6s steps(1) infinite}
+body:has(#hud[hidden]) #overlay.open~#glass:after{content:'';position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#0000,#63ff8a14,#0000);transform:translateY(-40px);animation:roll 9s linear infinite}
+@keyframes flicker{47%{opacity:.82}48%{opacity:1}81%{opacity:.9}82%{opacity:1}}
+@keyframes roll{70%{transform:translateY(-40px)}100%{transform:translateY(100vh)}}
+body:has(#hud[hidden]) #overlay.open~#crt{display:none}
+body:has(#hud[hidden]) #crt[hidden]~#glass{background:none;animation:none}
+body:has(#hud[hidden]) #crt[hidden]~#glass:after{display:none}
+.chin{position:absolute;left:var(--bz);right:var(--bz);bottom:0;height:calc(var(--chin) - 12px);display:flex;align-items:center;gap:10px}
+.chin b{font:700 8px/1.35 ui-monospace,monospace;color:#231d08;background:#e0b340;padding:4px 5px;transform:rotate(-2deg);box-shadow:0 1px 2px #0006}
+.chin .vent{flex:1;height:22px;background:repeating-linear-gradient(90deg,#4d4839 0 3px,#e4ddc6 3px 4px,#0000 4px 9px)}
+.chin .knob{width:14px;height:14px;border-radius:50%;background:#aaa288;box-shadow:inset 1px 2px 0 #e9e3cd,0 2px 0 #625c4b}
+.chin .pw{width:30px;height:24px;border-radius:4px;background:#b5ad92;box-shadow:inset 1px 2px 0 #eee8d4,0 3px 0 #625c4b;position:relative}
+.chin .pw:after{content:'';position:absolute;right:7px;top:-9px;width:16px;height:4px;background:#63ff8a;box-shadow:0 0 7px #63ff8a}
+body:has(#hud[hidden]) #overlay.open h1{filter:sepia(1) hue-rotate(65deg) saturate(3)}
+body:has(#hud[hidden]) #overlay.open .brand b,body:has(#hud[hidden]) #overlay.open .dep header b{text-shadow:none}
+body:has(#hud[hidden]) #overlay.open .haz{height:2px;background:var(--vio)}
+body:has(#hud[hidden]) #overlay.open .tm nav button{background:#06180d;box-shadow:inset 0 0 0 1px #2f7a46;color:var(--text)}
+body:has(#hud[hidden]) #overlay.open .tm nav i{width:1ch;height:auto;background:none;font-style:normal}
+body:has(#hud[hidden]) #overlay.open .tm nav i:before{content:'>'}
+body:has(#hud[hidden]) #overlay.open .tm nav button.main{box-shadow:inset 0 0 0 2px var(--tox)}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible){background:var(--tox);color:#031007;text-shadow:none;outline:0;animation:jolt .16s steps(2)}
+body:has(#hud[hidden]) #overlay.open .tm nav button:is(:hover,:focus-visible) small{color:#031007}
+body:has(#hud[hidden]) #overlay.open button:not(:disabled):active{filter:brightness(1.7);transform:translateX(2px)}
+body:has(#hud[hidden]) #overlay.open button:focus-visible{outline:2px solid var(--vio);outline-offset:-3px}
+@keyframes jolt{50%{transform:translateX(3px);filter:drop-shadow(-3px 0 #ffb84a)}}
+body:has(#hud[hidden]) #overlay.open .win{background:#06180dcc;box-shadow:0 0 0 1px #2f7a46}
+#bootlog{position:fixed;z-index:2;top:calc(var(--cy) + var(--bz) + var(--t));bottom:calc(var(--cy) + var(--chin) + var(--b));left:calc(var(--cx) + var(--bz));right:calc(var(--cx) + var(--bz));
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:20px;border-radius:22px/18px;background:#020a05;color:#63ff8a;text-align:left;font:13px/1.4 ui-monospace,"Courier New",monospace;text-shadow:0 0 6px #63ff8a88}
+#bootlog span{animation:line .01s both}#bootlog small{color:#ffb84a;margin-top:10px}
+@keyframes line{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#glass,#glass:after,#overlay.open>*,#overlay button,#bootlog span{animation:none!important}}
